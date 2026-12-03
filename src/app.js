@@ -63,6 +63,8 @@ app.use((req, res, next) => {
   res.locals.r2 = storage.r2Enabled();
   res.locals.emailReady = Boolean(process.env.RESEND_API_KEY);
   res.locals.hasOffers = store.globalDiscountPct() > 0 || store.get().products.some((p) => Number(p.compareAt) > Number(p.price));
+  res.locals.activeCategory = String(req.query.categoria || '').trim();
+  res.locals.activeOffers = req.query.ofertas === '1';
   res.locals.storeUrl = orders.baseUrl();
   res.locals.departments = DEPARTMENTS;
   res.locals.paymentLabels = PAYMENT_LABELS;

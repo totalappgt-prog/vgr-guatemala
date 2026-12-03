@@ -11,23 +11,8 @@
 
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Inicio</a>
-      <a href="/tienda" class="<%= currentPath === '/tienda' ? 'active' : '' %>">Tienda</a>
-      <div class="nav-drop">
-        <a href="/tienda" class="<%= currentPath.indexOf('/producto') === 0 ? 'active' : '' %>">Productos <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-        <div class="nav-drop-panel">
-          <div class="nav-drop-inner">
-            <p class="nav-drop-label">Categorías</p>
-            <% categories.forEach(function(cat) { %>
-              <a href="/tienda?categoria=<%= encodeURIComponent(cat) %>"><%= cat %></a>
-            <% }); %>
-          </div>
-          <a class="nav-drop-feature" href="/producto/set-profesional-vgr-stepless-pro-4en1">
-            <img src="/img/productos/vgr-stepless-675.jpeg" alt="Set VGR Stepless Pro" loading="lazy">
-            <span>Set Stepless Pro<br><strong>4 herramientas + estación</strong></span>
-          </a>
-        </div>
-      </div>
-      <% if (hasOffers) { %><a href="/tienda?ofertas=1" class="nav-offer">Ofertas</a><% } %>
+      <a href="/tienda" class="<%= (currentPath === '/tienda' || currentPath.indexOf('/producto') === 0) ? 'active' : '' %>">Catálogo</a>
+      <a href="/quienes-somos" class="<%= currentPath === '/quienes-somos' ? 'active' : '' %>">Nosotros</a>
       <a href="/mayoristas" class="<%= currentPath === '/mayoristas' ? 'active' : '' %>">Mayoristas</a>
       <a href="/contacto" class="<%= currentPath === '/contacto' ? 'active' : '' %>">Contacto</a>
     </nav>
@@ -46,6 +31,19 @@
     </div>
   </div>
 
+  <div class="cat-bar">
+    <div class="container cat-bar-inner">
+      <nav aria-label="Categorías del catálogo">
+        <a href="/tienda" class="<%= currentPath === '/tienda' && !activeCategory ? 'active' : '' %>">Todos los productos</a>
+        <% categories.forEach(function(cat) { %>
+          <a href="/tienda?categoria=<%= encodeURIComponent(cat) %>" class="<%= activeCategory === cat ? 'active' : '' %>"><%= cat %></a>
+        <% }); %>
+        <% if (hasOffers) { %><a href="/tienda?ofertas=1" class="<%= currentPath === '/tienda' && activeOffers ? 'active' : '' %>">Ofertas</a><% } %>
+      </nav>
+      <p class="cat-bar-note"><span></span> Importación directa · Envío a todo Guatemala</p>
+    </div>
+  </div>
+
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <div class="mobile-menu-head">
       <span class="logo-vgr">VGR<span class="logo-r">®</span></span>
@@ -53,11 +51,10 @@
     </div>
     <nav aria-label="Menú móvil">
       <a href="/">Inicio</a>
-      <a href="/tienda">Tienda</a>
-      <% if (hasOffers) { %><a href="/tienda?ofertas=1">Ofertas</a><% } %>
+      <a href="/tienda">Catálogo completo</a>
+      <a href="/quienes-somos">Quiénes somos</a>
       <a href="/mayoristas">Mayoristas</a>
       <a href="/contacto">Contacto</a>
-      <a href="/quienes-somos">Quiénes somos</a>
     </nav>
     <p class="mobile-menu-label">Categorías</p>
     <div class="mobile-cats">
@@ -66,6 +63,7 @@
       <% }); %>
     </div>
     <a class="btn btn-primary btn-block" href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <p class="mobile-menu-foot"><%= settings.phone %> · <%= settings.hours %></p>
   </div>
 
   <div class="search-overlay" id="searchOverlay" aria-hidden="true">

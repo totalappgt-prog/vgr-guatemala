@@ -272,6 +272,12 @@
     if (overlay) overlay.addEventListener('click', closeCart);
     if (cont) cont.addEventListener('click', closeCart);
 
+    $$('[data-autosubmit]').forEach((select) => {
+      select.addEventListener('change', () => {
+        if (select.form) select.form.submit();
+      });
+    });
+
     const toTop = $('#toTop');
     if (toTop) {
       window.addEventListener('scroll', () => {

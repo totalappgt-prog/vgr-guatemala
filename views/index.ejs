@@ -71,7 +71,7 @@
         </div>
         <a href="/tienda" class="link-arrow">Ver todo el catálogo <span aria-hidden="true">→</span></a>
       </div>
-      <div class="product-grid">
+      <div class="product-row">
         <% featured.forEach(function(product) { %>
           <%- include('partials/product-card', { product: product }) %>
         <% }); %>

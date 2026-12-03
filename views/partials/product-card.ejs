@@ -6,6 +6,7 @@
       <% if (product.badge) { %><span class="badge badge-dark"><%= product.badge %></span><% } %>
       <% if (!product.available) { %><span class="badge badge-muted">Agotado</span><% } %>
     </div>
+    <span class="product-view">Ver producto <span aria-hidden="true">→</span></span>
   </a>
   <div class="product-body">
     <p class="product-cat"><%= product.category %></p>
