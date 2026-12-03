@@ -1,0 +1,261 @@
+<%- include('partials/head', { bodyClass: 'home' }) %>
+<%- include('partials/header') %>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="/img/marca/hero-blue.jpg" alt="" fetchpriority="high">
+    </div>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-light"><span></span><%= settings.heroEyebrow %></p>
+        <h1><%= settings.heroTitle.split('.')[0] %>.<br><em><%= settings.heroTitle.split('.').slice(1).join('.').replace(/^ /, '') || 'PRECIO DIRECTO.' %></em></h1>
+        <p class="hero-text"><%= settings.heroText %></p>
+        <div class="hero-actions">
+          <a href="/tienda" class="btn btn-primary btn-lg">Ver catálogo <span aria-hidden="true">→</span></a>
+          <a href="https://wa.me/<%= settings.whatsapp %>?text=Hola%20VGR%20Guatemala%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20mi%20m%C3%A1quina" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">Pedir asesoría</a>
+        </div>
+        <ul class="hero-points">
+          <li><span aria-hidden="true">✓</span> Importación directa</li>
+          <li><span aria-hidden="true">✓</span> Envío a todo Guatemala</li>
+          <li><span aria-hidden="true">✓</span> Atención personalizada</li>
+        </ul>
+      </div>
+      <div class="hero-side">
+        <a class="hero-product" href="/producto/maquina-cortadora-vgr-v003-muscular-9000rpm">
+          <span class="hero-product-tag">Más vendida</span>
+          <img src="/img/productos/vgr-v003-500.jpeg" alt="Máquina cortadora VGR V-003 Muscular 9000 RPM" loading="eager">
+          <div>
+            <p>VGR V-003 Muscular</p>
+            <strong><%= money(500) %></strong>
+            <span>9000 RPM · 6 peines · LED</span>
+          </div>
+        </a>
+        <div class="hero-stat">
+          <strong>9000</strong>
+          <span>RPM de potencia<br>profesional</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Beneficios de comprar en VGR Guatemala">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <div><strong>Envíos a todo el país</strong><span>Capital e interior, con seguimiento</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></svg>
+        <div><strong>Compra segura</strong><span>Datos protegidos y atención directa</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="4"/></svg>
+        <div><strong>Calidad profesional</strong><span>Herramientas VGR seleccionadas</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a3 3 0 0 1 3-3h11a4 4 0 0 1 4 4v8Z"/></svg>
+        <div><strong>Asesoría real</strong><span>Te ayudamos a elegir tu equipo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section products-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span></span>Selección VGR Guatemala</p>
+          <h2>LOS MÁS <em>BUSCADOS</em></h2>
+          <p class="section-sub">Herramientas que barberos y estilistas eligen por potencia, precisión y durabilidad.</p>
+        </div>
+        <a href="/tienda" class="link-arrow">Ver todo el catálogo <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="product-grid">
+        <% featured.forEach(function(product) { %>
+          <%- include('partials/product-card', { product: product }) %>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section categories-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span></span>Encuentra tu equipo</p>
+          <h2>POR <em>CATEGORÍA</em></h2>
+        </div>
+      </div>
+      <div class="category-grid">
+        <a class="category-card category-card-lg" href="/tienda?categoria=M%C3%A1quinas">
+          <img src="/img/productos/vgr-v003-500.jpeg" alt="Máquinas cortadoras VGR" loading="lazy">
+          <div class="category-card-copy"><span>01</span><h3>Máquinas</h3><p>Cortadoras y trimmer de alto rendimiento.</p><em><%= categoryCounts['Máquinas'] || 0 %> productos →</em></div>
+        </a>
+        <a class="category-card" href="/tienda?categoria=Sets">
+          <img src="/img/productos/vgr-stepless-675.jpeg" alt="Sets profesionales VGR" loading="lazy">
+          <div class="category-card-copy"><span>02</span><h3>Sets</h3><p>Equipos completos listos para trabajar.</p><em><%= categoryCounts['Sets'] || 0 %> productos →</em></div>
+        </a>
+        <a class="category-card" href="/tienda?categoria=Belleza">
+          <img src="/img/productos/vgr-digital-650.jpeg" alt="Belleza profesional" loading="lazy">
+          <div class="category-card-copy"><span>03</span><h3>Belleza</h3><p>Próximamente: planchitas, secadores y más.</p><em>Ver novedades →</em></div>
+        </a>
+        <a class="category-card" href="/tienda?categoria=Mascotas">
+          <img src="/img/productos/vgr-base-570.jpeg" alt="Cuidado para mascotas" loading="lazy">
+          <div class="category-card-copy"><span>04</span><h3>Mascotas</h3><p>Próximamente: máquinas para grooming.</p><em>Ver novedades →</em></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-banner">
+    <div class="container feature-inner">
+      <div class="feature-copy">
+        <p class="eyebrow eyebrow-light"><span></span>Edición profesional</p>
+        <h2>UN SET.<br><em>TODO EL ESTUDIO.</em></h2>
+        <p>Cortadora, trimmer, afeitadora y secador con estación de carga. El VGR Stepless Pro está diseñado para barberías que quieren orden, presencia y rendimiento en cada servicio.</p>
+        <ul class="feature-list">
+          <li>4 herramientas profesionales</li>
+          <li>Estación de carga múltiple</li>
+          <li>Pantalla digital y acabado premium</li>
+        </ul>
+        <div class="feature-actions">
+          <a href="/producto/set-profesional-vgr-stepless-pro-4en1" class="btn btn-primary">Ver el set · <%= money(675) %></a>
+          <a href="https://wa.me/<%= settings.whatsapp %>?text=Hola%2C%20me%20interesa%20el%20Set%20VGR%20Stepless%20Pro" target="_blank" rel="noopener" class="btn btn-outline-light">Consultar disponibilidad</a>
+        </div>
+      </div>
+      <div class="feature-media">
+        <img src="/img/marca/hero-set.jpg" alt="Set profesional VGR Stepless Pro 4 en 1" loading="lazy">
+        <div class="feature-stamp">VGR<br><span>STEPLESS PRO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-section">
+    <div class="container">
+      <div class="section-head section-head-light">
+        <div>
+          <p class="eyebrow eyebrow-light"><span></span>La diferencia VGR Guatemala</p>
+          <h2>HECHO PARA <em>TRABAJAR.</em></h2>
+        </div>
+        <p class="section-sub section-sub-light">No vendemos solo máquinas: te acompañamos para que elijas la herramienta correcta y le saques el máximo provecho.</p>
+      </div>
+      <div class="benefit-grid">
+        <div class="benefit"><span class="benefit-num">01</span><h3>Importación directa</h3><p>Seleccionamos modelos VGR y verificamos que lleguen completos, con sus accesorios y empaque.</p></div>
+        <div class="benefit"><span class="benefit-num">02</span><h3>Precio sin intermediarios</h3><p>Compra directa a precios competitivos, con opciones para profesionales y mayoristas.</p></div>
+        <div class="benefit"><span class="benefit-num">03</span><h3>Entrega nacional</h3><p>Enviamos a los 22 departamentos. Coordinamos contigo la forma y el tiempo de entrega.</p></div>
+        <div class="benefit"><span class="benefit-num">04</span><h3>Respaldo real</h3><p>Respondemos por WhatsApp y correo. Si algo no está bien, trabajamos para resolverlo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section new-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span></span>Recién llegados</p>
+          <h2>NUEVAS <em>INCORPORACIONES</em></h2>
+        </div>
+        <a href="/tienda?orden=nuevos" class="link-arrow">Ver novedades <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="product-grid product-grid-4">
+        <% newest.forEach(function(product) { %>
+          <%- include('partials/product-card', { product: product }) %>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span></span>Experiencias compartidas</p>
+          <h2>BARBEROS QUE <em>CONFÍAN</em></h2>
+          <p class="section-sub">Atención cercana y herramientas listas para el día a día.</p>
+        </div>
+      </div>
+      <div class="testimonial-grid">
+        <figure class="testimonial">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <blockquote>“Me asesoraron para elegir la cortadora y llegó rápido. La uso todos los días en la barbería y responde muy bien.”</blockquote>
+          <figcaption><span class="avatar">JM</span><div><strong>Jorge M.</strong><small>Barbero · Zona 1, Guatemala</small></div></figcaption>
+        </figure>
+        <figure class="testimonial">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <blockquote>“Compré el set Stepless Pro para el salón. La estación de carga mantiene todo ordenado y las herramientas se sienten profesionales.”</blockquote>
+          <figcaption><span class="avatar">AL</span><div><strong>Andrea L.</strong><small>Estilista · Quetzaltenango</small></div></figcaption>
+        </figure>
+        <figure class="testimonial">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <blockquote>“El pedido llegó al interior sin problemas y me explicaron cómo darle mantenimiento a la cuchilla. Excelente atención.”</blockquote>
+          <figcaption><span class="avatar">RC</span><div><strong>Ricardo C.</strong><small>Emprendedor · Escuintla</small></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wholesale">
+    <div class="container wholesale-inner">
+      <div class="wholesale-media">
+        <img src="/img/marca/mayorista.jpg" alt="Herramientas VGR para venta mayorista" loading="lazy">
+      </div>
+      <div class="wholesale-copy">
+        <p class="eyebrow"><span></span>Para negocios</p>
+        <h2>HACEMOS CRECER<br><em>TU BARBERÍA.</em></h2>
+        <p>Si tienes barbería, salón, academia o tienda, accede a cotizaciones por volumen y acompañamiento para reabastecer tu equipo.</p>
+        <ul class="check-list">
+          <li>Precios especiales por cantidad</li>
+          <li>Factura con NIT</li>
+          <li>Coordinación de entregas</li>
+        </ul>
+        <a href="/mayoristas" class="btn btn-dark">Solicitar cotización mayorista <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section">
+    <div class="container faq-inner">
+      <div class="faq-head">
+        <p class="eyebrow"><span></span>Antes de comprar</p>
+        <h2>PREGUNTAS <em>FRECUENTES</em></h2>
+        <p>Si tu duda no está aquí, escríbenos por WhatsApp al <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener"><%= settings.phone %></a>.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>¿Hacen envíos a todo Guatemala?<span>+</span></summary><p>Sí. Enviamos a los 22 departamentos. El costo se calcula según el destino y se muestra antes de confirmar el pedido.</p></details>
+        <details><summary>¿Cuánto tarda mi pedido?<span>+</span></summary><p>En ciudad capital, de 1 a 2 días hábiles. En el interior, de 3 a 5 días hábiles, sujeto a la ubicación y al transportista.</p></details>
+        <details><summary>¿Puedo pagar contra entrega?<span>+</span></summary><p>El pago contra entrega está disponible en zonas habilitadas y se coordina al confirmar el pedido. También aceptamos transferencia o depósito.</p></details>
+        <details><summary>¿Los productos tienen garantía?<span>+</span></summary><p>Sí. Cubrimos defectos de fabricación. La garantía no aplica por golpes, humedad, mal uso o modificaciones. Revisa la política completa.</p></details>
+        <details><summary>¿Emiten factura con NIT?<span>+</span></summary><p>Sí. Indícalo en las notas del pedido o envíanos tus datos fiscales por WhatsApp.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container final-cta-inner">
+      <div>
+        <p class="eyebrow eyebrow-light"><span></span>Tu próximo equipo está aquí</p>
+        <h2>ELIGE TU VGR.<br><em>NOSOTROS NOS ENCARGAMOS DEL RESTO.</em></h2>
+      </div>
+      <div class="final-cta-actions">
+        <a href="/tienda" class="btn btn-primary btn-lg">Comprar ahora</a>
+        <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    <% featured.forEach(function(p, i) { %>
+    { "@type": "ListItem", "position": <%= i + 1 %>, "url": "<%= storeUrl %><%= p.url %>", "name": "<%= p.name.replace(/"/g, '\\"') %>" }<%= i < featured.length - 1 ? ',' : '' %>
+    <% }); %>
+  ]
+}
+</script>
+
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

@@ -1,0 +1,89 @@
+<% const p = product || {}; %>
+<%- include('partials/head', { adminTitle: product ? 'Editar producto' : 'Nuevo producto' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <form method="post" action="<%= product ? '/admin/productos/' + product.id : '/admin/productos' %>" enctype="multipart/form-data" class="admin-form">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="admin-form-layout">
+          <div class="admin-form-main">
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Información del producto</h2><p>Lo que verá el cliente en la tienda</p></div></div>
+              <div class="admin-fields">
+                <label class="afield afield-full"><span>Nombre del producto *</span><input type="text" name="name" value="<%= p.name || '' %>" required placeholder="Ej. Máquina Cortadora VGR V-003 9000 RPM"></label>
+                <label class="afield"><span>Nombre corto</span><input type="text" name="shortName" value="<%= p.shortName || '' %>" placeholder="Ej. VGR V-003"></label>
+                <label class="afield"><span>SKU / código</span><input type="text" name="sku" value="<%= p.sku || '' %>" placeholder="VGR-V003"></label>
+                <label class="afield"><span>Categoría *</span>
+                  <select name="category" required>
+                    <% const cats = settings.categories.slice(); if (p.category && !cats.includes(p.category)) cats.push(p.category); %>
+                    <% cats.forEach(function(c) { %><option value="<%= c %>" <%= p.category === c ? 'selected' : '' %>><%= c %></option><% }); %>
+                  </select>
+                </label>
+                <label class="afield"><span>Etiqueta / badge</span><input type="text" name="badge" value="<%= p.badge || '' %>" placeholder="Ej. Más vendida, Nuevo"></label>
+                <label class="afield afield-full"><span>Slug (URL)</span><input type="text" name="slug" value="<%= p.slug || '' %>" placeholder="se-genera-automaticamente"></label>
+                <label class="afield afield-full"><span>Resumen corto</span><textarea name="summary" rows="2" placeholder="Frase que aparece en la tarjeta y en Google"><%= p.summary || '' %></textarea></label>
+                <label class="afield afield-full"><span>Descripción completa</span><textarea name="description" rows="7" placeholder="Detalla potencia, batería, accesorios, uso recomendado..."><%= p.description || '' %></textarea></label>
+                <label class="afield afield-full"><span>Especificaciones (una por línea, formato “Clave: Valor”)</span><textarea name="specs" rows="6" placeholder="Potencia: 9000 RPM&#10;Batería: Recargable USB&#10;Incluye: 6 peines, aceite y cepillo"><%= (p.specs || []).map(function(s) { return s[0] + ': ' + s[1]; }).join('\n') %></textarea></label>
+              </div>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Precios e inventario</h2><p>Precios en quetzales guatemaltecos</p></div></div>
+              <div class="admin-fields admin-fields-3">
+                <label class="afield"><span>Precio de venta (Q) *</span><input type="number" name="price" value="<%= p.price != null ? p.price : '' %>" min="0" step="0.01" required placeholder="500"></label>
+                <label class="afield"><span>Precio anterior (Q)</span><input type="number" name="compareAt" value="<%= p.compareAt || '' %>" min="0" step="0.01" placeholder="Opcional, para mostrar oferta"></label>
+                <label class="afield"><span>Stock disponible</span><input type="number" name="stock" value="<%= p.stock != null ? p.stock : 10 %>" min="0" step="1"></label>
+              </div>
+              <p class="admin-help">Si el descuento general está activo, se aplicará automáticamente sobre el precio de venta. El “precio anterior” se usa para ofertas específicas de este producto.</p>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Imagen del producto</h2><p>Sube una foto o pega una URL</p></div></div>
+              <div class="image-editor">
+                <div class="image-preview">
+                  <img src="<%= p.image || '/img/marca/hero-set.jpg' %>" alt="Vista previa" id="imagePreview">
+                  <span>Vista previa</span>
+                </div>
+                <div class="image-fields">
+                  <label class="afield"><span>Subir nueva imagen (JPG, PNG, WEBP · máx. 6 MB)</span><input type="file" name="imageFile" accept="image/jpeg,image/png,image/webp,image/gif" data-preview="#imagePreview"></label>
+                  <label class="afield"><span>O pega una URL / ruta</span><input type="text" name="imageUrl" value="<%= p.image || '' %>" placeholder="/img/productos/foto.jpg o https://..."></label>
+                  <label class="afield"><span>Galería adicional (una URL por línea)</span><textarea name="gallery" rows="2" placeholder="https://..."><%= (p.gallery || []).join('\n') %></textarea></label>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="admin-form-side">
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Publicación</h2></div></div>
+              <label class="toggle-row"><span><strong>Visible en la tienda</strong><small>Los clientes pueden verlo y comprarlo</small></span><input type="checkbox" name="active" <%= p.active !== false ? 'checked' : '' %>></label>
+              <label class="toggle-row"><span><strong>Destacado</strong><small>Aparece en la página de inicio</small></span><input type="checkbox" name="featured" <%= p.featured ? 'checked' : '' %>></label>
+              <button type="submit" class="admin-btn admin-btn-dark admin-btn-block">Guardar producto</button>
+              <% if (product) { %><a href="/producto/<%= product.slug %>" target="_blank" class="admin-btn admin-btn-ghost admin-btn-block">Ver en la tienda ↗</a><% } %>
+            </section>
+
+            <% if (product) { %>
+              <section class="admin-card">
+                <div class="admin-card-head"><div><h2>Acciones</h2></div></div>
+                <div class="side-actions">
+                  <a href="/admin/productos" class="admin-btn admin-btn-ghost admin-btn-block">← Volver al catálogo</a>
+                  <form method="post" action="/admin/productos/<%= product.id %>/duplicar"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="admin-btn admin-btn-ghost admin-btn-block" type="submit">Duplicar producto</button></form>
+                  <form method="post" action="/admin/productos/<%= product.id %>/eliminar" data-confirm="¿Eliminar definitivamente este producto?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="admin-btn admin-btn-danger admin-btn-block" type="submit">Eliminar producto</button></form>
+                </div>
+              </section>
+              <section class="admin-card admin-card-muted">
+                <p class="mini-label">Información</p>
+                <p class="small-text">Creado: <%= dateEs(product.createdAt) %><br>Última edición: <%= dateEs(product.updatedAt || product.createdAt) %><br>ID: <%= product.id %></p>
+              </section>
+            <% } %>
+          </aside>
+        </div>
+      </form>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

@@ -1,0 +1,81 @@
+<%- include('partials/head', { adminTitle: 'Productos' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div><h2>Catálogo de productos</h2><p><%= products.length %> productos registrados</p></div>
+          <div class="head-actions">
+            <form method="get" action="/admin/productos" class="admin-search">
+              <input type="search" name="q" value="<%= q %>" placeholder="Buscar por nombre, SKU...">
+              <button type="submit">→</button>
+            </form>
+            <a href="/admin/productos/nuevo" class="admin-btn admin-btn-dark">+ Nuevo producto</a>
+          </div>
+        </div>
+
+        <% if (products.length) { %>
+          <div class="admin-table-wrap">
+            <table class="admin-table products-table">
+              <thead>
+                <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th class="right">Acciones</th></tr>
+              </thead>
+              <tbody>
+                <% products.forEach(function(p) { %>
+                  <tr>
+                    <td>
+                      <div class="product-cell">
+                        <img src="<%= p.image %>" alt="" loading="lazy">
+                        <div>
+                          <a href="/producto/<%= p.slug %>" target="_blank" class="table-code"><%= p.name %></a>
+                          <small>SKU <%= p.sku || '—' %> · <%= p.featured ? 'Destacado' : 'Catálogo' %></small>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="chip"><%= p.category %></span></td>
+                    <td>
+                      <strong><%= money2(p.price) %></strong>
+                      <% if (p.compareAt > p.price) { %><small class="muted"><s><%= money2(p.compareAt) %></s></small><% } %>
+                    </td>
+                    <td>
+                      <span class="stock-badge <%= Number(p.stock) === 0 ? 'out' : (Number(p.stock) <= 3 ? 'low' : 'ok') %>"><%= p.stock %> uds.</span>
+                    </td>
+                    <td><span class="status <%= p.active ? 'status-entregado' : 'status-cancelado' %>"><%= p.active ? 'Activo' : 'Oculto' %></span></td>
+                    <td class="right">
+                      <div class="row-actions">
+                        <a href="/admin/productos/<%= p.id %>" class="admin-btn admin-btn-sm admin-btn-ghost">Editar</a>
+                        <form method="post" action="/admin/productos/<%= p.id %>/duplicar">
+                          <input type="hidden" name="_csrf" value="<%= csrf %>">
+                          <button type="submit" class="admin-btn admin-btn-sm admin-btn-ghost" title="Duplicar">Duplicar</button>
+                        </form>
+                        <form method="post" action="/admin/productos/<%= p.id %>/eliminar" data-confirm="¿Eliminar definitivamente “<%= p.name %>”? Esta acción no se puede deshacer.">
+                          <input type="hidden" name="_csrf" value="<%= csrf %>">
+                          <button type="submit" class="admin-btn admin-btn-sm admin-btn-danger" title="Eliminar">Eliminar</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="admin-empty">
+            <p>No hay productos que coincidan con la búsqueda.</p>
+            <a href="/admin/productos" class="admin-btn admin-btn-ghost">Limpiar búsqueda</a>
+            <a href="/admin/productos/nuevo" class="admin-btn admin-btn-dark">Crear producto</a>
+          </div>
+        <% } %>
+      </section>
+
+      <div class="admin-tip">
+        <strong>Consejo:</strong> usa el descuento general en <a href="/admin/ajustes">Ajustes</a> para aplicar un porcentaje a todo el catálogo sin cambiar cada precio. Para ofertas puntuales, edita el producto y usa “Precio anterior”.
+      </div>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

@@ -1,0 +1,35 @@
+<%- include('partials/head', { adminTitle: 'Mensajes' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <section class="admin-card">
+        <div class="admin-card-head"><div><h2>Mensajes de contacto</h2><p><%= messages.length %> mensajes recibidos</p></div></div>
+        <% if (messages.length) { %>
+          <div class="messages-list">
+            <% messages.forEach(function(m) { %>
+              <article class="message-card <%= m.read ? 'read' : 'unread' %>">
+                <div class="message-head">
+                  <div><strong><%= m.name %></strong><span><%= m.email %><%= m.phone ? ' · ' + m.phone : '' %></span></div>
+                  <div class="message-meta"><small><%= dateTimeEs(m.createdAt) %></small><% if (!m.read) { %><span class="badge-new">Nuevo</span><% } %></div>
+                </div>
+                <p class="message-body"><%= m.message %></p>
+                <div class="message-actions">
+                  <a class="admin-btn admin-btn-sm admin-btn-ghost" href="mailto:<%= m.email %>?subject=Respuesta%20VGR%20Guatemala">Responder por correo</a>
+                  <% if (!m.read) { %><form method="post" action="/admin/mensajes/<%= m.id %>/leido"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="admin-btn admin-btn-sm admin-btn-ghost" type="submit">Marcar leído</button></form><% } %>
+                  <form method="post" action="/admin/mensajes/<%= m.id %>/eliminar" data-confirm="¿Eliminar este mensaje?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="admin-btn admin-btn-sm admin-btn-danger" type="submit">Eliminar</button></form>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <div class="admin-empty"><p>No hay mensajes todavía. Los mensajes del formulario de contacto aparecerán aquí.</p></div>
+        <% } %>
+      </section>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

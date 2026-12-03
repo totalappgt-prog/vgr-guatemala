@@ -1,0 +1,124 @@
+<%- include('partials/head', { adminTitle: 'Pedido ' + order.code }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <section class="order-head-card">
+        <div>
+          <a href="/admin/pedidos" class="back-link">← Volver a pedidos</a>
+          <div class="order-title-row">
+            <h2><%= order.code %></h2>
+            <span class="status status-<%= order.status %>"><%= statusLabel(order.status) %></span>
+          </div>
+          <p><%= dateTimeEs(order.createdAt) %> · <%= order.items.length %> artículo<%= order.items.length === 1 ? '' : 's' %> · Total <strong><%= money2(order.total) %></strong></p>
+        </div>
+        <div class="order-head-actions">
+          <a class="admin-btn admin-btn-ghost" href="/admin/pedidos/<%= order.id %>/pdf">Descargar PDF</a>
+          <form method="post" action="/admin/pedidos/<%= order.id %>/reenviar">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <button class="admin-btn admin-btn-ghost" type="submit">Reenviar correo</button>
+          </form>
+          <a class="admin-btn admin-btn-dark" href="https://wa.me/<%= order.customer.phone.replace(/\D/g,'') %>?text=<%= encodeURIComponent('Hola ' + order.customer.name + ', te escribimos de VGR Guatemala por tu pedido ' + order.code) %>" target="_blank" rel="noopener">WhatsApp al cliente</a>
+        </div>
+      </section>
+
+      <div class="admin-grid-2 order-grid">
+        <div>
+          <section class="admin-card">
+            <div class="admin-card-head"><div><h2>Productos del pedido</h2><p>Detalle de lo que debe prepararse</p></div></div>
+            <div class="order-items">
+              <% order.items.forEach(function(it) { %>
+                <div class="order-item">
+                  <img src="<%= it.image %>" alt="<%= it.name %>">
+                  <div class="order-item-main">
+                    <strong><%= it.name %></strong>
+                    <small>SKU <%= it.sku %> · <%= it.qty %> × <%= money2(it.price) %></small>
+                  </div>
+                  <strong class="order-item-total"><%= money2(it.total) %></strong>
+                </div>
+              <% }); %>
+            </div>
+            <div class="order-totals">
+              <div><span>Subtotal</span><strong><%= money2(order.subtotal) %></strong></div>
+              <% if (order.discount) { %><div class="discount"><span>Descuento<%= order.discountLabel ? ' · ' + order.discountLabel : '' %></span><strong>-<%= money2(order.discount) %></strong></div><% } %>
+              <div><span>Envío (<%= order.shipping.methodLabel %>)</span><strong><%= order.shippingCost ? money2(order.shippingCost) : 'Gratis' %></strong></div>
+              <div class="total"><span>Total</span><strong><%= money2(order.total) %></strong></div>
+            </div>
+          </section>
+
+          <section class="admin-card">
+            <div class="admin-card-head"><div><h2>Historial del pedido</h2><p>Seguimiento de estados y notas</p></div></div>
+            <ol class="admin-timeline">
+              <% (order.history || []).slice().reverse().forEach(function(h) { %>
+                <li>
+                  <span class="tl-dot status-<%= h.status %>"></span>
+                  <div><strong><%= statusLabel(h.status) %></strong><small><%= dateTimeEs(h.at) %></small><p><%= h.note %></p></div>
+                </li>
+              <% }); %>
+            </ol>
+          </section>
+        </div>
+
+        <aside>
+          <section class="admin-card">
+            <div class="admin-card-head"><div><h2>Cliente</h2></div></div>
+            <dl class="order-data">
+              <dt>Nombre</dt><dd><%= order.customer.name %></dd>
+              <dt>Teléfono</dt><dd><a href="tel:<%= order.customer.phone.replace(/\s/g,'') %>"><%= order.customer.phone %></a></dd>
+              <dt>Correo</dt><dd><a href="mailto:<%= order.customer.email %>"><%= order.customer.email %></a></dd>
+              <dt>NIT</dt><dd><%= order.customer.nit || 'CF' %></dd>
+            </dl>
+          </section>
+
+          <section class="admin-card">
+            <div class="admin-card-head"><div><h2>Entrega y pago</h2></div></div>
+            <dl class="order-data">
+              <dt>Dirección</dt><dd><%= order.shipping.address %></dd>
+              <dt>Ubicación</dt><dd><%= order.shipping.municipality %>, <%= order.shipping.department %></dd>
+              <dt>Envío</dt><dd><%= order.shipping.methodLabel %> · <%= order.shipping.days %></dd>
+              <dt>Costo</dt><dd><%= order.shippingCost ? money2(order.shippingCost) : 'Gratis' %></dd>
+              <dt>Pago</dt><dd><%= order.paymentMethodLabel %></dd>
+            </dl>
+            <% if (order.notes) { %><div class="order-note"><strong>Notas del cliente</strong><p><%= order.notes %></p></div><% } %>
+          </section>
+
+          <section class="admin-card">
+            <div class="admin-card-head"><div><h2>Actualizar estado</h2></div></div>
+            <form method="post" action="/admin/pedidos/<%= order.id %>/estado" class="admin-fields">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <label class="afield"><span>Nuevo estado</span>
+                <select name="status">
+                  <% ['nuevo','confirmado','preparando','enviado','entregado','cancelado'].forEach(function(s) { %><option value="<%= s %>" <%= order.status === s ? 'selected' : '' %>><%= statusLabel(s) %></option><% }); %>
+                </select>
+              </label>
+              <label class="afield"><span>Nota (opcional)</span><input type="text" name="note" placeholder="Ej. Pago confirmado por transferencia"></label>
+              <button class="admin-btn admin-btn-dark admin-btn-block" type="submit">Guardar estado</button>
+            </form>
+          </section>
+
+          <section class="admin-card">
+            <div class="admin-card-head"><div><h2>Nota interna</h2></div></div>
+            <form method="post" action="/admin/pedidos/<%= order.id %>/nota" class="admin-fields">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <label class="afield"><span>Solo visible para el equipo</span><textarea name="adminNotes" rows="4" placeholder="Empaque, guía, observaciones..."><%= order.adminNotes || '' %></textarea></label>
+              <button class="admin-btn admin-btn-ghost admin-btn-block" type="submit">Guardar nota</button>
+            </form>
+          </section>
+
+          <section class="admin-card admin-card-muted">
+            <p class="mini-label">Correos</p>
+            <ul class="mail-status">
+              <li><span>Al negocio</span><strong class="<%= order.emailStatus && order.emailStatus.owner === 'enviado' ? 'ok' : 'warn' %>"><%= order.emailStatus ? order.emailStatus.owner : 'pendiente' %></strong></li>
+              <li><span>Al cliente</span><strong class="<%= order.emailStatus && order.emailStatus.customer === 'enviado' ? 'ok' : 'warn' %>"><%= order.emailStatus ? order.emailStatus.customer : 'pendiente' %></strong></li>
+            </ul>
+            <% if (order.emailStatus && order.emailStatus.lastError) { %><p class="small-text error-text"><%= order.emailStatus.lastError %></p><% } %>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

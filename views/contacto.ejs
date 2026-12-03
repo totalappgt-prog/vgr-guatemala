@@ -1,0 +1,74 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="contenido">
+  <section class="page-hero contact-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span>/</span><span>Contacto</span></nav>
+      <p class="eyebrow eyebrow-light"><span></span>Atención personalizada</p>
+      <h1>HABLEMOS DE <em>TU EQUIPO.</em></h1>
+      <p>Estamos para ayudarte a elegir, resolver dudas y coordinar tu pedido. Respondemos de lunes a sábado.</p>
+    </div>
+  </section>
+
+  <section class="section contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow"><span></span>Canales directos</p>
+        <h2>ESTAMOS <em>CERCA.</em></h2>
+        <div class="contact-cards">
+          <a class="contact-card" href="https://wa.me/<%= settings.whatsapp %>?text=Hola%20VGR%20Guatemala" target="_blank" rel="noopener">
+            <span class="contact-icon">WA</span>
+            <div><strong>WhatsApp</strong><p><%= settings.phone %></p><small>La forma más rápida</small></div>
+          </a>
+          <a class="contact-card" href="tel:<%= settings.phone.replace(/\s/g,'') %>">
+            <span class="contact-icon">TEL</span>
+            <div><strong>Teléfono</strong><p><%= settings.phone %></p><small><%= settings.hours %></small></div>
+          </a>
+          <a class="contact-card" href="mailto:<%= settings.email %>">
+            <span class="contact-icon">@</span>
+            <div><strong>Correo</strong><p><%= settings.email %></p><small>Respuesta en horario hábil</small></div>
+          </a>
+          <div class="contact-card">
+            <span class="contact-icon">UBI</span>
+            <div><strong>Ubicación</strong><p><%= settings.address %></p><small>Envíos a todo Guatemala</small></div>
+          </div>
+        </div>
+        <div class="contact-owner">
+          <p><strong>Propietario:</strong> <%= settings.owner %></p>
+          <p><strong>Horario:</strong> <%= settings.hours %></p>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <div class="form-card">
+          <div class="form-card-head"><span>✉</span><div><h2>Escríbenos</h2><p>Completa el formulario y te responderemos lo antes posible.</p></div></div>
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <label class="field"><span>Nombre *</span><input type="text" name="name" required autocomplete="name" placeholder="Tu nombre"></label>
+              <label class="field"><span>Teléfono</span><input type="tel" name="phone" autocomplete="tel" placeholder="+502 0000 0000"></label>
+              <label class="field field-full"><span>Correo *</span><input type="email" name="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com"></label>
+              <label class="field field-full"><span>Mensaje *</span><textarea name="message" rows="5" required placeholder="Cuéntanos qué necesitas: modelo, cantidad, ciudad de entrega..."></textarea></label>
+            </div>
+            <label class="hp-field" aria-hidden="true">Sitio web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <div class="form-error" id="contactError" role="alert" hidden></div>
+            <div class="form-success" id="contactSuccess" role="status" hidden></div>
+            <button type="submit" class="btn btn-primary btn-block" id="contactSubmit">Enviar mensaje <span aria-hidden="true">→</span></button>
+            <p class="form-fine">Al enviar aceptas nuestra <a href="/politicas/privacidad">política de privacidad</a>. No compartimos tus datos.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-extras">
+    <div class="container contact-extras-grid">
+      <div><h3>Pedidos y envíos</h3><p>Consulta el estado de tu pedido con tu número de orden. Coordinamos entregas en capital e interior.</p><a href="/politicas/envios">Ver política de envíos →</a></div>
+      <div><h3>Garantía y cambios</h3><p>Si tu producto presenta un defecto de fábrica, escríbenos con fotos y tu número de pedido.</p><a href="/politicas/devoluciones">Ver política de devoluciones →</a></div>
+      <div><h3>Ventas mayoristas</h3><p>Cotizaciones para barberías, salones, academias y distribuidores en toda Guatemala.</p><a href="/mayoristas">Solicitar cotización →</a></div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

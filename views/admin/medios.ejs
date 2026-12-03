@@ -1,0 +1,59 @@
+<%- include('partials/head', { adminTitle: 'Imágenes' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <div class="admin-grid-2">
+        <section class="admin-card">
+          <div class="admin-card-head"><div><h2>Subir imagen</h2><p>Se guarda en <%= r2 ? 'Cloudflare R2' : 'el disco del servidor' %></p></div><span class="chip"><%= r2 ? 'R2' : 'Local' %></span></div>
+          <form method="post" action="/admin/medios" enctype="multipart/form-data" class="admin-fields">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <label class="afield"><span>Archivo (JPG, PNG, WEBP · máx. 6 MB)</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" required></label>
+            <button class="admin-btn admin-btn-dark" type="submit">Subir imagen</button>
+          </form>
+          <p class="admin-help">Puedes subir imágenes desde aquí y luego copiar su URL para usarla en un producto, o subirlas directamente desde el formulario del producto.</p>
+        </section>
+
+        <section class="admin-card admin-card-dark">
+          <div class="admin-card-head"><div><h2>Buenas prácticas</h2><p>Para que la tienda cargue rápido</p></div></div>
+          <ul class="tips-list">
+            <li>Usa imágenes cuadradas o verticales, mínimo 800 × 800 px.</li>
+            <li>Prefiere JPG o WEBP con fondo limpio.</li>
+            <li>Evita archivos de más de 1 MB si es posible.</li>
+            <li>La primera imagen del producto es la que se muestra en el catálogo.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="admin-card">
+        <div class="admin-card-head"><div><h2>Biblioteca</h2><p><%= media.length %> imágenes subidas</p></div></div>
+        <% if (media.length) { %>
+          <div class="media-grid">
+            <% media.forEach(function(m) { %>
+              <div class="media-item">
+                <div class="media-thumb"><img src="<%= m.url %>" alt="<%= m.name %>" loading="lazy"></div>
+                <div class="media-info">
+                  <strong title="<%= m.name %>"><%= m.name %></strong>
+                  <small><%= (m.size / 1024).toFixed(0) %> KB · <%= m.storage === 'r2' ? 'R2' : 'Local' %></small>
+                </div>
+                <div class="media-actions">
+                  <button type="button" class="admin-btn admin-btn-sm admin-btn-ghost" data-copy="<%= storeUrl %><%= m.url %>">Copiar URL</button>
+                  <form method="post" action="/admin/medios/<%= m.id %>/eliminar" data-confirm="¿Eliminar esta imagen?">
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <button type="submit" class="admin-btn admin-btn-sm admin-btn-danger">Eliminar</button>
+                  </form>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <div class="admin-empty"><p>Aún no has subido imágenes. Las fotos iniciales de los productos están incluidas en el sistema.</p></div>
+        <% } %>
+      </section>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

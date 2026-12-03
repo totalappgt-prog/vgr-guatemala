@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : meta.title %></title>
+  <meta name="description" content="<%= typeof pageDescription !== 'undefined' ? pageDescription : meta.description %>">
+  <% if (typeof noindex !== 'undefined' && noindex) { %><meta name="robots" content="noindex, nofollow"><% } else { %><meta name="robots" content="index, follow"><% } %>
+  <link rel="canonical" href="<%= meta.url %>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= settings.brandName %>">
+  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle : meta.title %>">
+  <meta property="og:description" content="<%= typeof pageDescription !== 'undefined' ? pageDescription : meta.description %>">
+  <meta property="og:image" content="<%= storeUrl %><%= typeof ogImage !== 'undefined' ? ogImage : meta.image %>">
+  <meta property="og:url" content="<%= meta.url %>">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "<%= settings.brandName %>",
+    "description": "Tienda en línea guatemalteca de herramientas profesionales VGR para barbería, belleza y cuidado personal.",
+    "url": "<%= storeUrl %>",
+    "telephone": "<%= settings.phone %>",
+    "email": "<%= settings.email %>",
+    "address": { "@type": "PostalAddress", "addressLocality": "Guatemala", "addressCountry": "GT" },
+    "founder": "<%= settings.owner %>",
+    "currenciesAccepted": "GTQ",
+    "paymentAccepted": "Transferencia bancaria, pago contra entrega, tarjeta coordinada"
+  }
+  </script>
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      <p><%= settings.announcement %></p>
+      <a href="https://wa.me/<%= settings.whatsapp %>?text=Hola%20VGR%20Guatemala%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Atención por WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>

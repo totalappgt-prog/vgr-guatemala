@@ -1,0 +1,30 @@
+<article class="product-card">
+  <a class="product-media" href="<%= product.url %>" aria-label="<%= product.name %>">
+    <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy" width="600" height="600">
+    <div class="product-badges">
+      <% if (product.discountPct > 0) { %><span class="badge badge-sale">-<%= product.discountPct %>%</span><% } %>
+      <% if (product.badge) { %><span class="badge badge-dark"><%= product.badge %></span><% } %>
+      <% if (!product.available) { %><span class="badge badge-muted">Agotado</span><% } %>
+    </div>
+  </a>
+  <div class="product-body">
+    <p class="product-cat"><%= product.category %></p>
+    <h3><a href="<%= product.url %>"><%= product.name %></a></h3>
+    <div class="product-price">
+      <strong><%= money(product.priceNow) %></strong>
+      <% if (product.priceBefore > product.priceNow) { %><s><%= money(product.priceBefore) %></s><% } %>
+    </div>
+    <div class="product-card-foot">
+      <span class="stock-dot <%= product.available ? 'in' : 'out' %>"><%= product.stockLabel %></span>
+      <button class="btn-add" type="button"
+        data-add="<%= product.id %>"
+        data-name="<%= product.name %>"
+        data-price="<%= product.priceNow %>"
+        data-image="<%= product.image %>"
+        <%= product.available ? '' : 'disabled' %>>
+        <%= product.available ? 'Agregar' : 'Agotado' %>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>

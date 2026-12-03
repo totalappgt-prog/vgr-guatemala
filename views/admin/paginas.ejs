@@ -1,0 +1,33 @@
+<%- include('partials/head', { adminTitle: 'Páginas y legal' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <div class="admin-tip">
+        <strong>Cómo editar:</strong> haz clic en una página para abrirla. Puedes usar <code>## Título</code> para subtítulos y <code>- texto</code> para listas. Los cambios se publican al guardar.
+      </div>
+
+      <div class="page-editors">
+        <% Object.entries(settings.pages).forEach(function(entry) { const slug = entry[0]; const page = entry[1]; %>
+          <details class="admin-card page-editor" id="<%= slug %>">
+            <summary>
+              <div><strong><%= page.title %></strong><small>/politicas/<%= slug %> · <%= (page.body || '').length %> caracteres</small></div>
+              <div class="page-editor-actions"><a href="/politicas/<%= slug %>" target="_blank" class="admin-btn admin-btn-sm admin-btn-ghost" onclick="event.stopPropagation()">Ver ↗</a><span class="chev">+</span></div>
+            </summary>
+            <form method="post" action="/admin/paginas/<%= slug %>" class="admin-fields">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <label class="afield"><span>Título</span><input type="text" name="title" value="<%= page.title %>" required></label>
+              <label class="afield"><span>Subtítulo</span><input type="text" name="subtitle" value="<%= page.subtitle %>"></label>
+              <label class="afield"><span>Contenido</span><textarea name="body" rows="16" class="mono"><%= page.body %></textarea></label>
+              <div class="afield"><button class="admin-btn admin-btn-dark" type="submit">Guardar página</button></div>
+            </form>
+          </details>
+        <% }); %>
+      </div>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

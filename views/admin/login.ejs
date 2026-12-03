@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acceso administrador · VGR Guatemala</title>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-body">
+  <div class="login-shell">
+    <div class="login-brand">
+      <div class="login-brand-inner">
+        <span class="logo-vgr">VGR<span class="logo-r">®</span></span>
+        <span class="logo-sub">Guatemala</span>
+        <h1>Panel de<br><em>administración</em></h1>
+        <p>Gestiona productos, precios, pedidos, envíos y contenido de la tienda en línea.</p>
+        <a href="/" class="login-back">← Volver a la tienda</a>
+      </div>
+      <div class="login-brand-foot">
+        <span>Tienda en línea guatemalteca</span>
+        <span>© <%= new Date().getFullYear() %> VGR Guatemala</span>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-form-wrap">
+        <p class="eyebrow"><span></span>Acceso privado</p>
+        <h2>Inicia sesión</h2>
+        <p class="login-sub">Ingresa tus credenciales para administrar la tienda.</p>
+        <% if (error) { %><div class="login-error"><span>!</span><%= error %></div><% } %>
+        <form method="post" action="/admin/login" class="admin-fields">
+          <input type="hidden" name="next" value="<%= next %>">
+          <label class="afield"><span>Correo o usuario</span><input type="text" name="email" required autocomplete="username" placeholder="admin@vgrguatemala.com" autofocus></label>
+          <label class="afield"><span>Contraseña</span><input type="password" name="password" required autocomplete="current-password" placeholder="••••••••"></label>
+          <button class="admin-btn admin-btn-dark admin-btn-block" type="submit">Entrar al panel</button>
+        </form>
+        <p class="login-help">¿Olvidaste tu contraseña? Contacta al administrador del sistema o revisa las variables de entorno del servidor.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

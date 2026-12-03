@@ -1,0 +1,96 @@
+<%- include('partials/head', { adminTitle: 'Ajustes' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <div class="admin-grid-2">
+        <section class="admin-card">
+          <div class="admin-card-head"><div><h2>Estado del sistema</h2><p>Servicios conectados a la tienda</p></div></div>
+          <ul class="system-list">
+            <li><span>Tienda en línea</span><strong class="ok">Activa</strong></li>
+            <li><span>Almacenamiento de imágenes</span><strong class="<%= r2 ? 'ok' : 'warn' %>"><%= r2 ? 'Cloudflare R2' : 'Local (disco)' %></strong></li>
+            <li><span>Correo transaccional</span><strong class="<%= emailReady ? 'ok' : 'warn' %>"><%= emailReady ? 'Resend activo' : 'Modo simulación' %></strong></li>
+            <li><span>URL pública</span><strong class="url-value"><%= storeUrl.replace('https://','') %></strong></li>
+            <li><span>Administrador</span><strong><%= settings.admin ? settings.admin.email : '—' %></strong></li>
+          </ul>
+          <div class="system-actions">
+            <a href="/admin/export/respaldo" class="admin-btn admin-btn-dark">Descargar respaldo JSON</a>
+            <a href="/admin/export/pedidos.csv" class="admin-btn admin-btn-ghost">Exportar pedidos CSV</a>
+          </div>
+        </section>
+
+        <section class="admin-card admin-card-dark">
+          <div class="admin-card-head"><div><h2>Descuento general</h2><p>Aplica a todo el catálogo activo</p></div></div>
+          <form method="post" action="/admin/ajustes/descuento" class="admin-fields">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <label class="afield"><span>Porcentaje de descuento (0 = desactivado)</span><input type="number" name="globalDiscountPct" value="<%= settings.globalDiscountPct || 0 %>" min="0" max="90" step="1"></label>
+            <label class="afield"><span>Etiqueta visible (opcional)</span><input type="text" name="globalDiscountLabel" value="<%= settings.globalDiscountLabel || '' %>" placeholder="Ej. Semana del barbero"></label>
+            <div class="discount-preview">
+              <span>Ejemplo en un producto de Q500</span>
+              <strong>Q<%= Math.round(500 * (1 - (Number(settings.globalDiscountPct) || 0) / 100)) %></strong>
+            </div>
+            <button class="admin-btn admin-btn-light admin-btn-block" type="submit">Guardar descuento</button>
+          </form>
+          <p class="admin-help dark-help">El descuento se aplica sobre el precio de venta de cada producto. Los precios anteriores se muestran tachados automáticamente.</p>
+        </section>
+      </div>
+
+      <section class="admin-card">
+        <div class="admin-card-head"><div><h2>Datos de la tienda</h2><p>Información de contacto, marca y textos principales</p></div></div>
+        <form method="post" action="/admin/ajustes" class="admin-fields admin-fields-2">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <label class="afield"><span>Nombre de la tienda</span><input type="text" name="brandName" value="<%= settings.brandName %>" required></label>
+          <label class="afield"><span>Propietario / responsable</span><input type="text" name="owner" value="<%= settings.owner %>"></label>
+          <label class="afield"><span>Razón social / nombre legal</span><input type="text" name="legalName" value="<%= settings.legalName %>"></label>
+          <label class="afield"><span>NIT (opcional)</span><input type="text" name="nit" value="<%= settings.nit %>" placeholder="Se muestra en el pie de página"></label>
+          <label class="afield"><span>Correo de pedidos</span><input type="email" name="email" value="<%= settings.email %>" required></label>
+          <label class="afield"><span>Teléfono visible</span><input type="text" name="phone" value="<%= settings.phone %>" required></label>
+          <label class="afield"><span>WhatsApp (solo números, con 502)</span><input type="text" name="whatsapp" value="<%= settings.whatsapp %>" placeholder="50242095206"></label>
+          <label class="afield"><span>Horario de atención</span><input type="text" name="hours" value="<%= settings.hours %>"></label>
+          <label class="afield afield-full"><span>Dirección</span><input type="text" name="address" value="<%= settings.address %>"></label>
+          <label class="afield"><span>Instagram (URL)</span><input type="url" name="instagram" value="<%= settings.instagram %>" placeholder="https://instagram.com/..."></label>
+          <label class="afield"><span>Facebook (URL)</span><input type="url" name="facebook" value="<%= settings.facebook %>"></label>
+          <label class="afield"><span>TikTok (URL)</span><input type="url" name="tiktok" value="<%= settings.tiktok %>"></label>
+          <label class="afield"><span>Categorías (separadas por coma)</span><input type="text" name="categories" value="<%= settings.categories.join(', ') %>"></label>
+          <label class="afield afield-full"><span>Aviso de la barra superior</span><input type="text" name="announcement" value="<%= settings.announcement %>"></label>
+          <label class="afield"><span>Texto pequeño del hero</span><input type="text" name="heroEyebrow" value="<%= settings.heroEyebrow %>"></label>
+          <label class="afield"><span>Título del hero</span><input type="text" name="heroTitle" value="<%= settings.heroTitle %>"></label>
+          <label class="afield afield-full"><span>Texto del hero</span><textarea name="heroText" rows="2"><%= settings.heroText %></textarea></label>
+          <div class="afield afield-full"><button class="admin-btn admin-btn-dark" type="submit">Guardar datos de la tienda</button></div>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head"><div><h2>Envíos, pagos y facturación</h2><p>Tarifas y tiempos que se muestran al cliente</p></div></div>
+        <form method="post" action="/admin/ajustes" class="admin-fields admin-fields-2">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <label class="afield"><span>Costo de envío · Ciudad capital (Q)</span><input type="number" name="shippingCapital" value="<%= settings.shippingCapital %>" min="0" step="1"></label>
+          <label class="afield"><span>Costo de envío · Interior (Q)</span><input type="number" name="shippingInterior" value="<%= settings.shippingInterior %>" min="0" step="1"></label>
+          <label class="afield"><span>Envío gratis desde (Q, 0 = desactivado)</span><input type="number" name="freeShippingFrom" value="<%= settings.freeShippingFrom %>" min="0" step="1"></label>
+          <label class="afield"><span>Tiempo de entrega · Capital</span><input type="text" name="deliveryCapital" value="<%= settings.deliveryCapital %>"></label>
+          <label class="afield"><span>Tiempo de entrega · Interior</span><input type="text" name="deliveryInterior" value="<%= settings.deliveryInterior %>"></label>
+          <label class="afield"><span>Banco</span><input type="text" name="bankName" value="<%= settings.bankName %>" placeholder="Ej. Banco Industrial"></label>
+          <label class="afield"><span>Cuenta bancaria</span><input type="text" name="bankAccount" value="<%= settings.bankAccount %>"></label>
+          <label class="afield"><span>Titular de la cuenta</span><input type="text" name="bankHolder" value="<%= settings.bankHolder %>"></label>
+          <label class="afield afield-full"><span>Nota de pago (se muestra en el checkout y PDF)</span><textarea name="paymentNote" rows="2"><%= settings.paymentNote %></textarea></label>
+          <div class="afield afield-full"><button class="admin-btn admin-btn-dark" type="submit">Guardar envíos y pagos</button></div>
+        </form>
+        <p class="admin-help">Estos datos también se incluyen en el PDF y en los correos de confirmación.</p>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head"><div><h2>Seguridad del administrador</h2><p>Cambia la contraseña de acceso al panel</p></div></div>
+        <form method="post" action="/admin/ajustes/password" class="admin-fields admin-fields-3">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <label class="afield"><span>Contraseña actual</span><input type="password" name="current" required autocomplete="current-password"></label>
+          <label class="afield"><span>Nueva contraseña (mín. 8)</span><input type="password" name="next" required minlength="8" autocomplete="new-password"></label>
+          <div class="afield afield-end"><button class="admin-btn admin-btn-dark" type="submit">Actualizar contraseña</button></div>
+        </form>
+      </section>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

@@ -1,0 +1,22 @@
+<div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compra">
+  <div class="cart-drawer-head">
+    <div>
+      <p class="eyebrow">Tu pedido</p>
+      <h2>Carrito <span id="cartDrawerCount">(0)</span></h2>
+    </div>
+    <button class="icon-btn" type="button" id="cartClose" aria-label="Cerrar carrito">✕</button>
+  </div>
+  <div class="cart-drawer-body" id="cartDrawerBody">
+    <div class="cart-empty">
+      <p>Tu carrito está vacío.</p>
+      <a href="/tienda" class="btn btn-primary btn-block">Ver productos</a>
+    </div>
+  </div>
+  <div class="cart-drawer-foot" id="cartDrawerFoot">
+    <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">Q0</strong></div>
+    <p class="cart-note">El costo de envío se calcula al completar tus datos.</p>
+    <a href="/carrito" class="btn btn-primary btn-block">Completar pedido</a>
+    <button type="button" class="cart-continue" id="cartContinue">Seguir comprando</button>
+  </div>
+</aside>

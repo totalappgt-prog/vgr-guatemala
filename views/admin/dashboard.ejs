@@ -1,0 +1,123 @@
+<%- include('partials/head', { adminTitle: 'Resumen' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <div class="stat-grid">
+        <div class="stat-card stat-dark">
+          <div class="stat-top"><span>Ventas del mes</span><span class="stat-icon">Q</span></div>
+          <strong><%= money2(stats.revenueMonth) %></strong>
+          <p><%= stats.monthOrders %> pedidos este mes</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Pedidos pendientes</span><span class="stat-icon">⏱</span></div>
+          <strong><%= stats.pendingOrders %></strong>
+          <p><%= stats.todayOrders %> pedidos hoy</p>
+          <a href="/admin/pedidos">Ver pedidos →</a>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Productos activos</span><span class="stat-icon">◫</span></div>
+          <strong><%= stats.activeProducts %></strong>
+          <p>de <%= stats.products %> en el catálogo</p>
+          <a href="/admin/productos">Gestionar →</a>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Ingresos de hoy</span><span class="stat-icon">↗</span></div>
+          <strong><%= money2(stats.todayRevenue) %></strong>
+          <p><%= stats.totalOrders %> pedidos históricos</p>
+        </div>
+      </div>
+
+      <div class="admin-grid-2">
+        <section class="admin-card">
+          <div class="admin-card-head"><div><h2>Pedidos de los últimos 7 días</h2><p>Actividad reciente de la tienda</p></div><span class="chip">7 días</span></div>
+          <div class="bar-chart" role="img" aria-label="Pedidos por día">
+            <% const maxCount = Math.max(1, ...stats.last7.map(d => d.count)); %>
+            <% stats.last7.forEach(function(d) { %>
+              <div class="bar-col">
+                <span class="bar-value"><%= d.count %></span>
+                <div class="bar" style="height:<%= Math.max(5, Math.round(d.count / maxCount * 100)) %>%"></div>
+                <small><%= d.label %></small>
+              </div>
+            <% }); %>
+          </div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-head"><div><h2>Acciones rápidas</h2><p>Lo que más se usa en el día a día</p></div></div>
+          <div class="quick-grid">
+            <a href="/admin/productos/nuevo" class="quick-card"><span>+</span><strong>Nuevo producto</strong><small>Subir fotos, precio y stock</small></a>
+            <a href="/admin/pedidos" class="quick-card"><span>◫</span><strong>Revisar pedidos</strong><small>Confirmar y actualizar estados</small></a>
+            <a href="/admin/ajustes" class="quick-card"><span>%</span><strong>Descuento general</strong><small>Aplicar oferta a todo el catálogo</small></a>
+            <a href="/admin/paginas" class="quick-card"><span>¶</span><strong>Editar páginas</strong><small>Términos, privacidad y más</small></a>
+          </div>
+        </section>
+      </div>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div><h2>Últimos pedidos</h2><p>Los pedidos más recientes de la tienda</p></div>
+          <a class="admin-btn admin-btn-ghost" href="/admin/pedidos">Ver todos</a>
+        </div>
+        <% if (recent.length) { %>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Entrega</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+              <tbody>
+                <% recent.forEach(function(o) { %>
+                  <tr>
+                    <td><a class="table-code" href="/admin/pedidos/<%= o.id %>"><%= o.code %></a><small><%= dateEs(o.createdAt) %></small></td>
+                    <td><strong><%= o.customer.name %></strong><small><%= o.customer.phone %></small></td>
+                    <td><%= o.shipping.methodLabel %><small><%= o.shipping.department %></small></td>
+                    <td><strong><%= money2(o.total) %></strong></td>
+                    <td><span class="status status-<%= o.status %>"><%= statusLabel(o.status) %></span></td>
+                    <td><a class="table-link" href="/admin/pedidos/<%= o.id %>">Abrir →</a></td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="admin-empty"><p>Aún no hay pedidos. Cuando alguien compre, aparecerá aquí.</p><a href="/" target="_blank" class="admin-btn admin-btn-dark">Ver la tienda</a></div>
+        <% } %>
+      </section>
+
+      <div class="admin-grid-2">
+        <section class="admin-card">
+          <div class="admin-card-head"><div><h2>Stock bajo</h2><p>Productos con 3 unidades o menos</p></div></div>
+          <% if (lowStock.length) { %>
+            <div class="lowstock-list">
+              <% lowStock.forEach(function(p) { %>
+                <a href="/admin/productos/<%= p.id %>" class="lowstock-item">
+                  <img src="<%= p.image %>" alt="">
+                  <div><strong><%= p.name %></strong><small>SKU <%= p.sku %></small></div>
+                  <span class="<%= Number(p.stock) === 0 ? 'stock-out' : 'stock-low' %>"><%= p.stock %> uds.</span>
+                </a>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <div class="admin-empty small"><p>Todo el inventario está en orden.</p></div>
+          <% } %>
+        </section>
+
+        <section class="admin-card admin-card-dark">
+          <div class="admin-card-head"><div><h2>Estado del sistema</h2><p>Servicios de la tienda</p></div></div>
+          <ul class="system-list">
+            <li><span>Tienda en línea</span><strong class="ok">Activa</strong></li>
+            <li><span>Almacenamiento R2</span><strong class="<%= r2 ? 'ok' : 'warn' %>"><%= r2 ? 'Conectado' : 'Local' %></strong></li>
+            <li><span>Correo transaccional</span><strong class="<%= emailReady ? 'ok' : 'warn' %>"><%= emailReady ? 'Resend activo' : 'Simulación' %></strong></li>
+            <li><span>Pedidos registrados</span><strong><%= stats.totalOrders %></strong></li>
+          </ul>
+          <div class="system-actions">
+            <a href="/admin/export/respaldo" class="admin-btn admin-btn-light">Descargar respaldo</a>
+            <a href="/admin/export/pedidos.csv" class="admin-btn admin-btn-ghost">Exportar pedidos</a>
+          </div>
+        </section>
+      </div>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

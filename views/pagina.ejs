@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="contenido">
+  <section class="page-hero page-hero-policy">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a><span>/</span><% if (slug.indexOf('terminos') === 0 || slug === 'privacidad' || slug === 'cookies' || slug === 'derechos-autor') { %><span>Legal</span><span>/</span><% } %><span><%= page.title %></span>
+      </nav>
+      <p class="eyebrow eyebrow-light"><span></span>Información importante</p>
+      <h1><%= page.title %></h1>
+      <p><%= page.subtitle %></p>
+    </div>
+  </section>
+
+  <section class="section policy-section">
+    <div class="container policy-layout">
+      <aside class="policy-nav">
+        <p class="policy-nav-label">Legal y ayuda</p>
+        <% legalPages.forEach(function(lp) { %>
+          <a href="/politicas/<%= lp.slug %>" class="<%= slug === lp.slug ? 'active' : '' %>"><%= lp.label %></a>
+        <% }); %>
+        <div class="policy-help">
+          <strong>¿Tienes dudas?</strong>
+          <p>Escríbenos y te respondemos.</p>
+          <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener">WhatsApp →</a>
+        </div>
+      </aside>
+
+      <article class="policy-content">
+        <p class="policy-updated">Última actualización: <%= new Date().toLocaleDateString('es-GT', { day: '2-digit', month: 'long', year: 'numeric' }) %></p>
+        <%- renderContent(page.body) %>
+        <% if (typeof wholesale !== 'undefined' && wholesale) { %>
+          <div class="wholesale-inline">
+            <h3>Solicita tu cotización mayorista</h3>
+            <p>Cuéntanos qué productos y cantidades necesitas. Te enviamos disponibilidad y precio especial.</p>
+            <a class="btn btn-primary" href="https://wa.me/<%= settings.whatsapp %>?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20mayorista%20de%20VGR" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            <a class="btn btn-outline-dark" href="mailto:<%= settings.email %>?subject=Cotizaci%C3%B3n%20mayorista%20VGR">Enviar correo</a>
+          </div>
+        <% } %>
+        <div class="policy-contact">
+          <h3>Contacto</h3>
+          <p><strong><%= settings.brandName %></strong> · <%= settings.owner %><br>
+          <%= settings.address %><br>
+          Teléfono / WhatsApp: <a href="tel:<%= settings.phone.replace(/\s/g,'') %>"><%= settings.phone %></a><br>
+          Correo: <a href="mailto:<%= settings.email %>"><%= settings.email %></a><br>
+          Horario: <%= settings.hours %></p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

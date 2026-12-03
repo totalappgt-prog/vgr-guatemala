@@ -1,0 +1,126 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="contenido">
+  <section class="checkout-hero">
+    <div class="container">
+      <nav class="breadcrumbs breadcrumbs-dark" aria-label="Ruta de navegación"><a href="/">Inicio</a><span>/</span><a href="/tienda">Tienda</a><span>/</span><span>Carrito</span></nav>
+      <p class="eyebrow eyebrow-light"><span></span>Pedido seguro</p>
+      <h1>COMPLETA TU <em>PEDIDO</em></h1>
+      <p>Revisa tus productos y déjanos tus datos. Nos comunicaremos contigo para confirmar el pago y la entrega.</p>
+    </div>
+  </section>
+
+  <section class="section checkout-section">
+    <div class="container">
+      <div class="checkout-steps" aria-label="Pasos del pedido">
+        <div class="step active"><span>1</span><div><strong>Carrito</strong><small>Revisa tus productos</small></div></div>
+        <div class="step-line"></div>
+        <div class="step active"><span>2</span><div><strong>Datos</strong><small>Entrega y contacto</small></div></div>
+        <div class="step-line"></div>
+        <div class="step"><span>3</span><div><strong>Confirmación</strong><small>Te contactamos</small></div></div>
+      </div>
+
+      <div id="cartEmptyPage" class="empty-state checkout-empty" hidden>
+        <span class="empty-mark">VGR</span>
+        <h2>Tu carrito está vacío</h2>
+        <p>Agrega una herramienta para comenzar tu pedido. Si necesitas ayuda para elegir, escríbenos.</p>
+        <div class="empty-actions">
+          <a href="/tienda" class="btn btn-dark">Ir al catálogo</a>
+          <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener" class="btn btn-outline-dark">Pedir asesoría</a>
+        </div>
+      </div>
+
+      <div class="checkout-grid" id="checkoutGrid">
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="form-card">
+            <div class="form-card-head"><span>01</span><div><h2>Datos de contacto</h2><p>Para enviarte la confirmación y coordinar la entrega.</p></div></div>
+            <div class="form-grid">
+              <label class="field field-full"><span>Nombre completo *</span><input type="text" name="name" autocomplete="name" required placeholder="Ej. Gabriel Paredes"></label>
+              <label class="field"><span>Teléfono / WhatsApp *</span><input type="tel" name="phone" autocomplete="tel" required placeholder="+502 0000 0000"></label>
+              <label class="field"><span>Correo electrónico *</span><input type="email" name="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com"></label>
+              <label class="field field-full"><span>NIT (opcional, para factura)</span><input type="text" name="nit" placeholder="CF o tu NIT"></label>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-head"><span>02</span><div><h2>Entrega</h2><p>Enviamos a todo Guatemala. Elige el destino y completa la dirección.</p></div></div>
+            <div class="ship-methods">
+              <label class="ship-option">
+                <input type="radio" name="shippingMethod" value="capital" checked>
+                <span class="ship-option-box"><strong>Ciudad capital</strong><small><%= settings.deliveryCapital %> · <%= money(settings.shippingCapital) %></small></span>
+              </label>
+              <label class="ship-option">
+                <input type="radio" name="shippingMethod" value="interior">
+                <span class="ship-option-box"><strong>Interior del país</strong><small><%= settings.deliveryInterior %> · <%= money(settings.shippingInterior) %></small></span>
+              </label>
+            </div>
+            <div class="form-grid">
+              <label class="field field-full"><span>Dirección completa *</span><input type="text" name="address" autocomplete="street-address" required placeholder="Calle, avenida, número, zona y referencias"></label>
+              <label class="field"><span>Departamento *</span>
+                <select name="department" required>
+                  <option value="">Selecciona</option>
+                  <% departments.forEach(function(d) { %><option value="<%= d %>" <%= d === 'Guatemala' ? 'selected' : '' %>><%= d %></option><% }); %>
+                </select>
+              </label>
+              <label class="field"><span>Municipio / zona *</span><input type="text" name="municipality" required placeholder="Ej. Zona 10, Mixco, Antigua"></label>
+              <label class="field field-full"><span>Notas para la entrega (opcional)</span><textarea name="notes" rows="3" placeholder="Horario preferido, referencias, datos de facturación..."></textarea></label>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-head"><span>03</span><div><h2>Forma de pago</h2><p>No se cobra nada en este momento. Coordinamos contigo.</p></div></div>
+            <label class="field field-full"><span>Método de pago *</span>
+              <select name="paymentMethod" required>
+                <% Object.keys(paymentLabels).forEach(function(key) { %><option value="<%= key %>"><%= paymentLabels[key] %></option><% }); %>
+              </select>
+            </label>
+            <div class="payment-note">
+              <strong>Importante:</strong> este es un registro de pedido. Te contactaremos al <strong><%= settings.phone %></strong> para confirmar disponibilidad, pago y entrega.
+            </div>
+          </div>
+
+          <div class="form-card form-card-last">
+            <label class="check-field">
+              <input type="checkbox" name="terms" required>
+              <span>Acepto los <a href="/politicas/terminos" target="_blank">términos y condiciones</a>, la <a href="/politicas/privacidad" target="_blank">política de privacidad</a> y el uso de mis datos para procesar el pedido. *</span>
+            </label>
+            <label class="hp-field" aria-hidden="true">Sitio web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <div class="form-error" id="checkoutError" role="alert" hidden></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="checkoutSubmit">Confirmar pedido <span aria-hidden="true">→</span></button>
+            <p class="form-fine">Recibirás un correo con la constancia de tu pedido en PDF. Revisa también tu carpeta de spam.</p>
+          </div>
+        </form>
+
+        <aside class="order-summary" aria-label="Resumen del pedido">
+          <div class="order-summary-card">
+            <div class="order-summary-head"><h2>Resumen del pedido</h2><a href="/tienda">Seguir comprando</a></div>
+            <div id="checkoutItems" class="checkout-items"></div>
+            <div class="summary-totals">
+              <div><span>Subtotal</span><strong id="sumSubtotal">Q0</strong></div>
+              <div id="sumDiscountRow" hidden><span>Descuento</span><strong id="sumDiscount">Q0</strong></div>
+              <div><span>Envío</span><strong id="sumShipping">Q0</strong></div>
+              <div class="summary-total"><span>Total</span><strong id="sumTotal">Q0</strong></div>
+            </div>
+            <div class="summary-note">
+              <span aria-hidden="true">✓</span>
+              <p>Precios en quetzales. El envío es gratis en compras desde <strong><%= money(settings.freeShippingFrom) %></strong>.</p>
+            </div>
+            <div class="summary-help">
+              <p>¿Tienes dudas con tu pedido?</p>
+              <a href="https://wa.me/<%= settings.whatsapp %>?text=Hola%2C%20necesito%20ayuda%20con%20mi%20pedido" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a>
+            </div>
+          </div>
+          <ul class="summary-trust">
+            <li><span>🔒</span><div><strong>Datos protegidos</strong><small>No compartimos tu información.</small></div></li>
+            <li><span>📦</span><div><strong>Envío nacional</strong><small>Capital e interior de Guatemala.</small></div></li>
+            <li><span>🛠️</span><div><strong>Respaldo VGR</strong><small>Garantía por defectos de fábrica.</small></div></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

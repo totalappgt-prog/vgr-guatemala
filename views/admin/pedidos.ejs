@@ -1,0 +1,55 @@
+<%- include('partials/head', { adminTitle: 'Pedidos' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar') %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <div><h2>Pedidos</h2><p><%= orders.length %> resultados · actualiza el estado y contacta al cliente</p></div>
+          <form method="get" action="/admin/pedidos" class="admin-search">
+            <input type="search" name="q" value="<%= q %>" placeholder="Buscar pedido, cliente, teléfono...">
+            <button type="submit">→</button>
+          </form>
+        </div>
+
+        <div class="filter-tabs">
+          <a href="/admin/pedidos" class="<%= !status ? 'active' : '' %>">Todos <span><%= counts.todos || 0 %></span></a>
+          <% ['nuevo','confirmado','preparando','enviado','entregado','cancelado'].forEach(function(s) { %>
+            <a href="/admin/pedidos?estado=<%= s %>" class="<%= status === s ? 'active' : '' %>"><%= statusLabel(s) %> <span><%= counts[s] || 0 %></span></a>
+          <% }); %>
+        </div>
+
+        <% if (orders.length) { %>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Envío</th><th>Total</th><th>Pago</th><th>Estado</th><th></th></tr></thead>
+              <tbody>
+                <% orders.forEach(function(o) { %>
+                  <tr>
+                    <td>
+                      <a class="table-code" href="/admin/pedidos/<%= o.id %>"><%= o.code %></a>
+                      <small><%= dateTimeEs(o.createdAt) %></small>
+                      <span class="mail-dot <%= o.emailStatus && o.emailStatus.owner === 'enviado' ? 'ok' : 'warn' %>" title="Correo al negocio: <%= o.emailStatus ? o.emailStatus.owner : 'pendiente' %>"></span>
+                    </td>
+                    <td><strong><%= o.customer.name %></strong><small><%= o.customer.phone %> · <%= o.customer.email %></small></td>
+                    <td><%= o.shipping.methodLabel %><small><%= o.shipping.municipality %>, <%= o.shipping.department %></small></td>
+                    <td><strong><%= money2(o.total) %></strong><small><%= o.items.length %> artículo<%= o.items.length === 1 ? '' : 's' %></small></td>
+                    <td><span class="chip"><%= o.paymentMethod === 'contra-entrega' ? 'Contra entrega' : (o.paymentMethod === 'transferencia' ? 'Transferencia' : 'Tarjeta') %></span></td>
+                    <td><span class="status status-<%= o.status %>"><%= statusLabel(o.status) %></span></td>
+                    <td><a class="table-link" href="/admin/pedidos/<%= o.id %>">Abrir →</a></td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="admin-empty"><p>No hay pedidos con este filtro.</p><a href="/admin/pedidos" class="admin-btn admin-btn-ghost">Ver todos</a></div>
+        <% } %>
+      </section>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

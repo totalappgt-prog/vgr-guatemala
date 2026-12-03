@@ -1,0 +1,93 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="contenido">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a><span>/</span><span>Tienda</span>
+      </nav>
+      <p class="eyebrow eyebrow-light"><span></span><%= onlyOffers ? 'Ahorra en tu equipo' : 'Catálogo VGR Guatemala' %></p>
+      <h1><%= onlyOffers ? 'OFERTAS' : (category ? category.toUpperCase() : 'TIENDA') %><% if (!category && !onlyOffers) { %> <em>PROFESIONAL</em><% } %></h1>
+      <p>Herramientas seleccionadas para barbería, belleza y emprendedores. Compra directa, entrega en toda Guatemala.</p>
+    </div>
+  </section>
+
+  <div class="container shop-layout">
+    <aside class="shop-sidebar">
+      <details class="filter-block" open>
+        <summary>Categorías <span>+</span></summary>
+        <div class="filter-links">
+          <a href="/tienda" class="<%= !category && !onlyOffers ? 'active' : '' %>">Todos los productos <span><%= Object.values(counts).reduce((a, b) => a + b, 0) %></span></a>
+          <% categories.forEach(function(cat) { %>
+            <a href="/tienda?categoria=<%= encodeURIComponent(cat) %>" class="<%= category === cat ? 'active' : '' %>"><%= cat %> <span><%= counts[cat] || 0 %></span></a>
+          <% }); %>
+          <a href="/tienda?ofertas=1" class="<%= onlyOffers ? 'active' : '' %>">Ofertas <span>%</span></a>
+        </div>
+      </details>
+
+      <details class="filter-block" open>
+        <summary>Ordenar por <span>+</span></summary>
+        <form method="get" action="/tienda" class="sort-form">
+          <% if (category) { %><input type="hidden" name="categoria" value="<%= category %>"><% } %>
+          <% if (onlyOffers) { %><input type="hidden" name="ofertas" value="1"><% } %>
+          <% if (q) { %><input type="hidden" name="q" value="<%= q %>"><% } %>
+          <label><input type="radio" name="orden" value="" <%= !sort ? 'checked' : '' %>> Relevancia</label>
+          <label><input type="radio" name="orden" value="nuevos" <%= sort === 'nuevos' ? 'checked' : '' %>> Más recientes</label>
+          <label><input type="radio" name="orden" value="precio-asc" <%= sort === 'precio-asc' ? 'checked' : '' %>> Precio: menor a mayor</label>
+          <label><input type="radio" name="orden" value="precio-desc" <%= sort === 'precio-desc' ? 'checked' : '' %>> Precio: mayor a menor</label>
+          <button class="btn btn-dark btn-sm btn-block" type="submit">Aplicar</button>
+        </form>
+      </details>
+
+      <div class="sidebar-help">
+        <p class="eyebrow"><span></span>¿Necesitas ayuda?</p>
+        <h3>Te asesoramos para elegir.</h3>
+        <p>Cuéntanos qué tipo de trabajo haces y te recomendamos el modelo ideal.</p>
+        <a href="https://wa.me/<%= settings.whatsapp %>?text=Hola%2C%20necesito%20asesor%C3%ADa%20para%20elegir%20una%20m%C3%A1quina%20VGR" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-block">Escribir por WhatsApp</a>
+      </div>
+    </aside>
+
+    <section class="shop-main" aria-label="Productos">
+      <div class="shop-toolbar">
+        <p><strong><%= products.length %></strong> <%= products.length === 1 ? 'producto' : 'productos' %><% if (q) { %> para “<%= q %>”<% } %></p>
+        <form class="shop-search" method="get" action="/tienda" role="search">
+          <% if (category) { %><input type="hidden" name="categoria" value="<%= category %>"><% } %>
+          <% if (onlyOffers) { %><input type="hidden" name="ofertas" value="1"><% } %>
+          <input type="search" name="q" value="<%= q %>" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo">
+          <button type="submit" aria-label="Buscar">→</button>
+        </form>
+      </div>
+
+      <% if (products.length) { %>
+        <div class="product-grid product-grid-shop">
+          <% products.forEach(function(product) { %>
+            <%- include('partials/product-card', { product: product }) %>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <span class="empty-mark">VGR</span>
+          <h2>No encontramos productos</h2>
+          <p>Prueba con otra categoría o escríbenos: podemos ayudarte a conseguir el modelo que buscas.</p>
+          <div class="empty-actions">
+            <a href="/tienda" class="btn btn-dark">Ver todo el catálogo</a>
+            <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener" class="btn btn-outline-dark">Consultar por WhatsApp</a>
+          </div>
+        </div>
+      <% } %>
+    </section>
+  </div>
+
+  <section class="section shop-help">
+    <div class="container shop-help-grid">
+      <div><strong>Envío nacional</strong><p>Capital e interior con tarifas claras.</p></div>
+      <div><strong>Pago coordinado</strong><p>Transferencia, depósito o contra entrega.</p></div>
+      <div><strong>Garantía</strong><p>Respaldo por defectos de fabricación.</p></div>
+      <div><strong>Asesoría</strong><p>Te ayudamos antes y después de comprar.</p></div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

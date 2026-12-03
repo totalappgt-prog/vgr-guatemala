@@ -1,0 +1,81 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="contenido" data-order-complete="1">
+  <section class="confirmation-hero">
+    <div class="container">
+      <div class="confirmation-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow eyebrow-light"><span></span>Pedido registrado</p>
+      <h1>¡GRACIAS, <%= order.customer.name.split(' ')[0].toUpperCase() %>!</h1>
+      <p>Tu pedido <strong><%= order.code %></strong> quedó registrado. Enviamos una copia a <strong><%= order.customer.email %></strong> y nos comunicaremos al <strong><%= order.customer.phone %></strong> para confirmar el pago y la entrega.</p>
+      <div class="confirmation-actions">
+        <a class="btn btn-primary" href="/pedido/<%= encodeURIComponent(order.code) %>/pdf?token=<%= order.token %>">Descargar PDF del pedido</a>
+        <a class="btn btn-outline-light" href="https://wa.me/<%= settings.whatsapp %>?text=Hola%2C%20mi%20pedido%20es%20<%= encodeURIComponent(order.code) %>" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section confirmation-section">
+    <div class="container confirmation-grid">
+      <div class="confirmation-main">
+        <div class="conf-card">
+          <div class="conf-card-head"><h2>Detalle del pedido</h2><span class="status-pill status-<%= order.status %>"><%= statusLabel(order.status) %></span></div>
+          <div class="conf-items">
+            <% order.items.forEach(function(it) { %>
+              <div class="conf-item">
+                <img src="<%= it.image %>" alt="<%= it.name %>">
+                <div><strong><%= it.name %></strong><small>SKU <%= it.sku %> · <%= it.qty %> × <%= money(it.price) %></small></div>
+                <span><%= money(it.total) %></span>
+              </div>
+            <% }); %>
+          </div>
+          <div class="conf-totals">
+            <div><span>Subtotal</span><strong><%= money(order.subtotal) %></strong></div>
+            <% if (order.discount) { %><div class="discount"><span>Descuento</span><strong>-<%= money(order.discount) %></strong></div><% } %>
+            <div><span>Envío (<%= order.shipping.methodLabel %>)</span><strong><%= order.shippingCost ? money(order.shippingCost) : 'Gratis' %></strong></div>
+            <div class="conf-total"><span>Total</span><strong><%= money(order.total) %></strong></div>
+          </div>
+        </div>
+
+        <div class="conf-card">
+          <div class="conf-card-head"><h2>Seguimiento</h2></div>
+          <ol class="order-timeline">
+            <li class="done"><span></span><div><strong>Pedido recibido</strong><small><%= dateTimeEs(order.createdAt) %></small></div></li>
+            <li><span></span><div><strong>Confirmación de pago</strong><small>Te contactaremos para coordinar</small></div></li>
+            <li><span></span><div><strong>Preparación y envío</strong><small><%= order.shipping.days %></small></div></li>
+            <li><span></span><div><strong>Entrega</strong><small><%= order.shipping.methodLabel %></small></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <aside class="confirmation-side">
+        <div class="conf-card">
+          <h2>Datos de entrega</h2>
+          <dl class="conf-data">
+            <dt>Nombre</dt><dd><%= order.customer.name %></dd>
+            <dt>Teléfono</dt><dd><%= order.customer.phone %></dd>
+            <dt>Correo</dt><dd><%= order.customer.email %></dd>
+            <% if (order.customer.nit) { %><dt>NIT</dt><dd><%= order.customer.nit %></dd><% } %>
+            <dt>Dirección</dt><dd><%= order.shipping.address %></dd>
+            <dt>Ubicación</dt><dd><%= order.shipping.municipality %>, <%= order.shipping.department %></dd>
+            <dt>Envío</dt><dd><%= order.shipping.methodLabel %></dd>
+            <dt>Tiempo estimado</dt><dd><%= order.shipping.days %></dd>
+            <dt>Pago</dt><dd><%= order.paymentMethodLabel %></dd>
+          </dl>
+          <% if (order.notes) { %><div class="conf-notes"><strong>Notas:</strong> <%= order.notes %></div><% } %>
+        </div>
+
+        <div class="conf-help">
+          <h2>¿Necesitas ayuda?</h2>
+          <p>Escríbenos con tu número de pedido y te atendemos de inmediato.</p>
+          <a href="tel:<%= settings.phone.replace(/\s/g,'') %>" class="conf-phone"><%= settings.phone %></a>
+          <a href="mailto:<%= settings.email %>"><%= settings.email %></a>
+          <p class="conf-hours"><%= settings.hours %></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

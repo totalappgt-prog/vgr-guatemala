@@ -1,0 +1,12 @@
+<header class="admin-topbar">
+  <button class="admin-menu-btn" type="button" id="adminMenuBtn" aria-label="Abrir menú">☰</button>
+  <div class="admin-topbar-title">
+    <p>Panel de administración</p>
+    <h1><%= typeof adminTitle !== 'undefined' ? adminTitle : 'Resumen' %></h1>
+  </div>
+  <div class="admin-topbar-actions">
+    <span class="admin-status"><span></span> Tienda en línea</span>
+    <a class="admin-btn admin-btn-ghost" href="/" target="_blank">Ver tienda ↗</a>
+    <a class="admin-btn admin-btn-dark" href="/admin/productos/nuevo">+ Nuevo producto</a>
+  </div>
+</header>
