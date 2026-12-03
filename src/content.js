@@ -10,7 +10,7 @@ const defaultPages = {
     title: 'Términos y condiciones',
     subtitle: 'Condiciones de compra y uso de la tienda en línea VGR Guatemala.',
     body: `## 1. Identificación del responsable
-VGR Guatemala es una tienda en línea guatemalteca operada por Gabriel Paredes, dedicada a la importación y venta directa de herramientas profesionales de barbería, belleza y cuidado personal de la marca VGR. Para consultas puede escribir a totalappgt@gmail.com o llamar al +502 4209 5206.
+VGR Guatemala es una tienda en línea guatemalteca operada por Gabriel Paredes, dedicada a la importación y venta directa de herramientas profesionales de barbería, belleza y cuidado personal de la marca VGR. Para consultas puede escribir a gabrielpalma1237@gmail.com o llamar al +502 4209 5206.
 
 ## 2. Aceptación
 Al navegar, registrarse o realizar un pedido en este sitio, la persona usuaria acepta estos términos y condiciones, la política de privacidad, la política de cookies y las políticas de envío y devoluciones publicadas en esta misma tienda.
@@ -49,13 +49,13 @@ Podemos actualizar estos términos en cualquier momento. La versión vigente ser
 Estos términos se rigen por las leyes de la República de Guatemala. Cualquier controversia se someterá a los tribunales competentes de la ciudad de Guatemala, sin perjuicio de los derechos que la Ley de Protección al Consumidor reconoce a la persona consumidora.
 
 ## 14. Contacto
-Correo: totalappgt@gmail.com. Teléfono y WhatsApp: +502 4209 5206. Horario de atención: lunes a sábado, 9:00 a 18:00.`
+Correo: gabrielpalma1237@gmail.com. Teléfono y WhatsApp: +502 4209 5206. Horario de atención: lunes a sábado, 9:00 a 18:00.`
   },
   privacidad: {
     title: 'Política de privacidad',
     subtitle: 'Cómo recopilamos, usamos y protegemos tus datos personales.',
     body: `## 1. Responsable del tratamiento
-El responsable de los datos personales recopilados en esta tienda es Gabriel Paredes, propietario de VGR Guatemala. Puede contactarnos en totalappgt@gmail.com o al +502 4209 5206.
+El responsable de los datos personales recopilados en esta tienda es Gabriel Paredes, propietario de VGR Guatemala. Puede contactarnos en gabrielpalma1237@gmail.com o al +502 4209 5206.
 
 ## 2. Datos que recopilamos
 Recopilamos únicamente la información necesaria para atender pedidos y consultas: nombre, teléfono, correo electrónico, dirección de entrega, municipio y departamento, número de NIT cuando se solicita factura, detalle de los productos pedidos y notas de entrega. También registramos datos técnicos básicos de navegación, como dirección IP, tipo de dispositivo y páginas visitadas.
@@ -76,7 +76,7 @@ Para operar la tienda utilizamos servicios de infraestructura y comunicación, e
 Aplicamos medidas razonables de seguridad técnica y administrativa, como conexiones cifradas HTTPS, control de acceso al panel administrativo, contraseñas protegidas y respaldos. Ningún sistema es completamente infalible; si detectamos un incidente relevante, notificaremos conforme a la ley aplicable.
 
 ## 8. Derechos de la persona titular
-Puedes solicitar acceso, rectificación, actualización, oposición o eliminación de tus datos escribiendo a totalappgt@gmail.com. Responderemos en un plazo razonable y podremos solicitar verificación de identidad para proteger tu información.
+Puedes solicitar acceso, rectificación, actualización, oposición o eliminación de tus datos escribiendo a gabrielpalma1237@gmail.com. Responderemos en un plazo razonable y podremos solicitar verificación de identidad para proteger tu información.
 
 ## 9. Menores de edad
 La tienda está dirigida a personas mayores de edad o con capacidad legal para contratar. No recopilamos deliberadamente datos de menores sin autorización de su representante legal.
@@ -88,7 +88,7 @@ El sitio puede contener enlaces a redes sociales o sitios de terceros. No somos 
 Podemos actualizar esta política para reflejar cambios legales u operativos. Publicaremos la versión vigente en esta página con su fecha de actualización.
 
 ## 12. Contacto
-Para ejercer tus derechos o resolver dudas sobre privacidad: totalappgt@gmail.com · +502 4209 5206 · Ciudad de Guatemala.`
+Para ejercer tus derechos o resolver dudas sobre privacidad: gabrielpalma1237@gmail.com · +502 4209 5206 · Ciudad de Guatemala.`
   },
   cookies: {
     title: 'Política de cookies',
@@ -115,7 +115,7 @@ Puedes aceptar o rechazar las cookies no necesarias desde el aviso que aparece a
 Al continuar navegando y aceptar el aviso, consientes el uso de las cookies descritas. Puedes cambiar tu decisión en cualquier momento borrando la preferencia guardada en tu navegador.
 
 ## 8. Contacto
-Si tienes dudas sobre esta política, escríbenos a totalappgt@gmail.com o al +502 4209 5206.`
+Si tienes dudas sobre esta política, escríbenos a gabrielpalma1237@gmail.com o al +502 4209 5206.`
   },
   'derechos-autor': {
     title: 'Derechos de autor',
@@ -136,7 +136,7 @@ Las imágenes de productos pueden provenir del fabricante o haber sido producida
 Las marcas, nombres comerciales y materiales de terceros se utilizan únicamente con fines informativos o de identificación. Sus titulares conservan todos los derechos.
 
 ## 6. Denuncias por infracción
-Si eres titular de derechos y consideras que un contenido publicado infringe tu propiedad intelectual, envía una comunicación a totalappgt@gmail.com con la identificación del contenido, la prueba de titularidad y tus datos de contacto. Atenderemos la solicitud en un plazo razonable.
+Si eres titular de derechos y consideras que un contenido publicado infringe tu propiedad intelectual, envía una comunicación a gabrielpalma1237@gmail.com con la identificación del contenido, la prueba de titularidad y tus datos de contacto. Atenderemos la solicitud en un plazo razonable.
 
 ## 7. Vigencia
 Esta política aplica a todo el contenido publicado en el sitio, redes sociales y materiales de VGR Guatemala. Las condiciones pueden actualizarse sin previo aviso.`
@@ -166,7 +166,7 @@ Revisa el paquete al recibirlo. Si presenta daños evidentes, déjalo constancia
 Cuando se ofrezca retiro, se coordinará por WhatsApp la dirección y el horario. El pedido se resguardará por un plazo limitado; pasado ese plazo podrá aplicarse un costo de almacenaje o cancelarse.
 
 ## 8. Contacto
-Para consultas de envío: totalappgt@gmail.com o +502 4209 5206, de lunes a sábado de 9:00 a 18:00.`
+Para consultas de envío: gabrielpalma1237@gmail.com o +502 4209 5206, de lunes a sábado de 9:00 a 18:00.`
   },
   devoluciones: {
     title: 'Devoluciones y arrepentimiento',
@@ -175,7 +175,7 @@ Para consultas de envío: totalappgt@gmail.com o +502 4209 5206, de lunes a sáb
 Conforme a la Ley de Protección al Consumidor de Guatemala, la persona consumidora puede solicitar la devolución de un producto adquirido a distancia dentro de los cinco (5) días hábiles siguientes a la recepción, siempre que el producto esté sin uso, en su empaque original y con todos sus accesorios. Este derecho no aplica a productos personalizados, perecederos, de higiene personal abiertos o que por su naturaleza no puedan devolverse.
 
 ## 2. Cómo solicitar una devolución
-Escríbenos a totalappgt@gmail.com o al +502 4209 5206 con: número de pedido, nombre, producto y motivo. Te indicaremos el procedimiento y la dirección para el retorno. No se aceptan devoluciones sin autorización previa.
+Escríbenos a gabrielpalma1237@gmail.com o al +502 4209 5206 con: número de pedido, nombre, producto y motivo. Te indicaremos el procedimiento y la dirección para el retorno. No se aceptan devoluciones sin autorización previa.
 
 ## 3. Condiciones del producto
 El producto debe estar completo, sin golpes, rayones, humedad ni señales de uso, con manuales, cables, accesorios y empaque. Si falta algún elemento, podrá aplicarse un descuento o rechazarse la devolución.
@@ -196,7 +196,7 @@ Por razones de salud e higiene, los productos de uso personal que hayan sido abi
 Atenderemos toda solicitud en un plazo máximo de cinco (5) días hábiles. La resolución puede incluir reparación, cambio, nota de crédito o reembolso, según el caso.
 
 ## 9. Contacto
-Correo: totalappgt@gmail.com. WhatsApp: +502 4209 5206. Horario: lunes a sábado, 9:00 a 18:00.`
+Correo: gabrielpalma1237@gmail.com. WhatsApp: +502 4209 5206. Horario: lunes a sábado, 9:00 a 18:00.`
   },
   'quienes-somos': {
     title: 'Quiénes somos',
@@ -217,7 +217,7 @@ Creemos en el trato directo. Por eso puedes escribirnos por WhatsApp, correo o t
 Cada pedido se revisa y se prepara con cuidado. Si algo no sale como esperabas, queremos saberlo para corregirlo. Tu confianza es la base del proyecto.
 
 ## Contacto
-Gabriel Paredes · VGR Guatemala · Ciudad de Guatemala. Correo: totalappgt@gmail.com. Teléfono y WhatsApp: +502 4209 5206.`
+Gabriel Paredes · VGR Guatemala · Ciudad de Guatemala. Correo: gabrielpalma1237@gmail.com. Teléfono y WhatsApp: +502 4209 5206.`
   },
   mayoristas: {
     title: 'Venta mayorista',
@@ -226,7 +226,7 @@ Gabriel Paredes · VGR Guatemala · Ciudad de Guatemala. Correo: totalappgt@gmai
 Si tienes una barbería, salón de belleza, academia, tienda o proyecto de distribución, podemos preparar una cotización con precios especiales por volumen.
 
 ## Cómo funciona
-Escríbenos por WhatsApp al +502 4209 5206 o a totalappgt@gmail.com con: nombre o razón social, NIT si requieres factura, productos de interés, cantidades y ciudad de entrega. Te enviaremos disponibilidad, precio mayorista y tiempo de despacho.
+Escríbenos por WhatsApp al +502 4209 5206 o a gabrielpalma1237@gmail.com con: nombre o razón social, NIT si requieres factura, productos de interés, cantidades y ciudad de entrega. Te enviaremos disponibilidad, precio mayorista y tiempo de despacho.
 
 ## Beneficios
 Atención personalizada, cotización formal, opciones de reabastecimiento y coordinación de entregas en la ciudad capital o el interior del país.

@@ -20,7 +20,7 @@ const defaultSettings = {
   legalName: 'Gabriel Paredes',
   owner: 'Gabriel Paredes',
   nit: '',
-  email: 'totalappgt@gmail.com',
+  email: 'gabrielpalma1237@gmail.com',
   phone: '+502 4209 5206',
   whatsapp: '50242095206',
   address: 'Ciudad de Guatemala, Guatemala',
@@ -67,7 +67,7 @@ function deepMerge(base, extra) {
 }
 
 function seedDatabase() {
-  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@vgrguatemala.com').trim().toLowerCase();
+  const adminEmail = (process.env.ADMIN_EMAIL || 'gabrielpalma1237@gmail.com').trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD || 'VGR-Guatemala-2026';
   return {
     version: 1,
@@ -122,7 +122,7 @@ function load() {
   db.counters = db.counters || { order: 1000 };
 
   if (!db.settings.admin) {
-    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@vgrguatemala.com').trim().toLowerCase();
+    const adminEmail = (process.env.ADMIN_EMAIL || 'gabrielpalma1237@gmail.com').trim().toLowerCase();
     const adminPassword = process.env.ADMIN_PASSWORD || 'VGR-Guatemala-2026';
     db.settings.admin = {
       email: adminEmail,

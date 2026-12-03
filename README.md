@@ -4,7 +4,7 @@ Tienda y landing page de **VGR Guatemala** para importación y venta directa de 
 
 - **Propietario:** Gabriel Paredes
 - **Teléfono / WhatsApp:** +502 4209 5206
-- **Correo provisional:** totalappgt@gmail.com
+- **Correo provisional:** gabrielpalma1237@gmail.com
 - **Moneda:** quetzales guatemaltecos (Q)
 
 ## Funcionalidad

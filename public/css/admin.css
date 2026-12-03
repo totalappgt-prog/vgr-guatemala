@@ -173,6 +173,7 @@ button { cursor: pointer; }
 }
 .afield input:focus, .afield select:focus, .afield textarea:focus { border-color: var(--cyan-2); box-shadow: 0 0 0 3px rgba(31, 224, 200, .12); }
 .afield textarea { resize: vertical; line-height: 1.55; }
+.afield .field-help { font-size: 8.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.4; }
 .afield .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; }
 .afield-end { justify-content: flex-end; }
 .admin-help { font-size: 9.5px; color: var(--muted); line-height: 1.6; margin: 10px 0 0; }

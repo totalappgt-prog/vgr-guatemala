@@ -650,11 +650,25 @@ app.post('/admin/ajustes', auth.csrfProtect, (req, res) => {
     const str = (k, max = 300) => String(b[k] == null ? '' : b[k]).trim().slice(0, max);
     const num = (k, min, max) => Math.min(max, Math.max(min, Number(b[k]) || 0));
     const has = (k) => Object.prototype.hasOwnProperty.call(b, k);
+    const previousEmail = s.email;
     if (has('brandName')) s.brandName = str('brandName', 80) || 'VGR Guatemala';
     if (has('legalName')) s.legalName = str('legalName', 120);
     if (has('owner')) s.owner = str('owner', 120);
     if (has('nit')) s.nit = str('nit', 30);
-    if (has('email')) s.email = str('email', 120);
+    if (has('email')) {
+      const nextEmail = str('email', 120).toLowerCase();
+      if (nextEmail && nextEmail !== previousEmail) {
+        s.email = nextEmail;
+        if (s.admin) s.admin.email = nextEmail;
+        for (const key of Object.keys(s.pages || {})) {
+          const page = s.pages[key];
+          if (!page || !page.body) continue;
+          for (const old of [previousEmail, 'totalappgt@gmail.com']) {
+            if (old && old !== nextEmail) page.body = page.body.split(old).join(nextEmail);
+          }
+        }
+      }
+    }
     if (has('phone')) s.phone = str('phone', 40);
     if (has('whatsapp')) s.whatsapp = str('whatsapp', 30).replace(/\D/g, '');
     if (has('address')) s.address = str('address', 220);
