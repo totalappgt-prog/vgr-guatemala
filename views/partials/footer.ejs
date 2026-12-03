@@ -15,10 +15,10 @@
     <div class="footer-col">
       <h3>Tienda</h3>
       <a href="/tienda">Todos los productos</a>
-      <% categories.slice(0, 6).forEach(function(cat) { %>
+      <% navCategories.slice(0, 8).forEach(function(cat) { %>
         <a href="/tienda?categoria=<%= encodeURIComponent(cat) %>"><%= cat %></a>
       <% }); %>
-      <a href="/tienda?ofertas=1">Ofertas</a>
+      <% if (hasOffers) { %><a href="/tienda?ofertas=1">Ofertas</a><% } %>
     </div>
 
     <div class="footer-col">

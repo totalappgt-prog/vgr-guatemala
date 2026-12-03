@@ -57,6 +57,12 @@ app.use(auth.loadAdmin);
 app.use((req, res, next) => {
   res.locals.settings = store.settings();
   res.locals.categories = store.settings().categories || [];
+  const visibleCounts = {};
+  for (const p of store.products({ activeOnly: true })) {
+    visibleCounts[p.category] = (visibleCounts[p.category] || 0) + 1;
+  }
+  res.locals.categoryCounts = visibleCounts;
+  res.locals.navCategories = (store.settings().categories || []).filter((c) => visibleCounts[c] > 0);
   res.locals.currentPath = req.path;
   res.locals.admin = req.admin || null;
   res.locals.csrf = req.admin ? req.admin.csrf : '';
@@ -204,6 +210,7 @@ app.get('/producto/:slug', (req, res, next) => {
   const found = store.get().products.find((p) => p.slug === req.params.slug && p.active !== false);
   if (!found) return next();
   const product = store.decorateProduct(found);
+  res.locals.activeCategory = product.category;
   const related = store.decoratedProducts({ activeOnly: true })
     .filter((p) => p.id !== product.id && p.category === product.category)
     .slice(0, 4);

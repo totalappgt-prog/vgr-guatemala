@@ -35,7 +35,7 @@
     <div class="container cat-bar-inner">
       <nav aria-label="Categorías del catálogo">
         <a href="/tienda" class="<%= currentPath === '/tienda' && !activeCategory ? 'active' : '' %>">Todos los productos</a>
-        <% categories.forEach(function(cat) { %>
+        <% navCategories.forEach(function(cat) { %>
           <a href="/tienda?categoria=<%= encodeURIComponent(cat) %>" class="<%= activeCategory === cat ? 'active' : '' %>"><%= cat %></a>
         <% }); %>
         <% if (hasOffers) { %><a href="/tienda?ofertas=1" class="<%= currentPath === '/tienda' && activeOffers ? 'active' : '' %>">Ofertas</a><% } %>
@@ -58,7 +58,7 @@
     </nav>
     <p class="mobile-menu-label">Categorías</p>
     <div class="mobile-cats">
-      <% categories.forEach(function(cat) { %>
+      <% navCategories.forEach(function(cat) { %>
         <a href="/tienda?categoria=<%= encodeURIComponent(cat) %>"><%= cat %></a>
       <% }); %>
     </div>

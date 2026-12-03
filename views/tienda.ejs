@@ -23,7 +23,7 @@
       <div class="catalog-head">
         <div class="catalog-chips" role="group" aria-label="Filtrar por categoría">
           <a href="/tienda" class="catalog-chip <%= !category && !onlyOffers ? 'active' : '' %>">Todos <span><%= Object.values(counts).reduce((a, b) => a + b, 0) %></span></a>
-          <% categories.forEach(function(cat) { %>
+          <% categories.filter(function(cat) { return (counts[cat] || 0) > 0 || category === cat; }).forEach(function(cat) { %>
             <a href="/tienda?categoria=<%= encodeURIComponent(cat) %>" class="catalog-chip <%= category === cat ? 'active' : '' %>"><%= cat %> <span><%= counts[cat] || 0 %></span></a>
           <% }); %>
           <% if (hasOffers) { %><a href="/tienda?ofertas=1" class="catalog-chip catalog-chip-sale <%= onlyOffers ? 'active' : '' %>">Ofertas <span>%</span></a><% } %>
