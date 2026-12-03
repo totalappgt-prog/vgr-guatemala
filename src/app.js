@@ -765,6 +765,10 @@ app.post('/admin/mensajes/:id/eliminar', auth.csrfProtect, (req, res) => {
   redirectMsg(res, '/admin/mensajes', 'ok', 'Mensaje eliminado.');
 });
 
+app.get('/admin/ayuda', (req, res) => {
+  adminRender(res, 'ayuda', { ok: req.query.ok, err: req.query.err });
+});
+
 app.get('/admin/export/pedidos.csv', (req, res) => {
   const rows = [['Código', 'Fecha', 'Estado', 'Cliente', 'Teléfono', 'Correo', 'NIT', 'Envío', 'Departamento', 'Municipio', 'Dirección', 'Productos', 'Subtotal', 'Descuento', 'Envío Q', 'Total', 'Pago', 'Notas']];
   for (const o of store.get().orders) {

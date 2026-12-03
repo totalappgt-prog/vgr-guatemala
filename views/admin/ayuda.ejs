@@ -1,0 +1,112 @@
+<%- include('partials/head', { adminTitle: 'Guía rápida' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar', { adminTitle: 'Guía rápida' }) %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <section class="admin-card guide-hero">
+        <p class="eyebrow"><span></span>Manual del administrador</p>
+        <h2>Todo lo que necesitas para<br><em>mantener la tienda.</em></h2>
+        <p>Esta guía resume las tareas del día a día. No necesitas conocimientos técnicos: todo se hace desde este panel y los cambios se publican al guardar.</p>
+      </section>
+
+      <div class="guide-grid">
+        <section class="admin-card guide-card">
+          <span class="guide-num">01</span>
+          <h3>Agregar un producto</h3>
+          <ol>
+            <li>Entra a <a href="/admin/productos">Productos</a> y pulsa <strong>+ Nuevo producto</strong>.</li>
+            <li>Escribe el nombre, categoría, precio y stock.</li>
+            <li>Sube una foto (JPG, PNG o WEBP) o pega una URL.</li>
+            <li>Completa el resumen y las especificaciones (una por línea, formato <code>Clave: Valor</code>).</li>
+            <li>Marca <strong>Visible en la tienda</strong> y guarda.</li>
+          </ol>
+          <a href="/admin/productos/nuevo" class="admin-btn admin-btn-dark">Crear producto →</a>
+        </section>
+
+        <section class="admin-card guide-card">
+          <span class="guide-num">02</span>
+          <h3>Cambiar precios o stock</h3>
+          <ol>
+            <li>Abre <a href="/admin/productos">Productos</a> y pulsa <strong>Editar</strong>.</li>
+            <li>Modifica el precio de venta, el precio anterior o el stock.</li>
+            <li>Guarda. El cambio se refleja de inmediato en la tienda.</li>
+          </ol>
+          <p class="guide-tip"><strong>Precio anterior:</strong> úsalo para mostrar una oferta tachada en un producto específico.</p>
+        </section>
+
+        <section class="admin-card guide-card">
+          <span class="guide-num">03</span>
+          <h3>Descuento para todo el catálogo</h3>
+          <ol>
+            <li>Entra a <a href="/admin/ajustes">Ajustes</a>.</li>
+            <li>En <strong>Descuento general</strong>, escribe el porcentaje y una etiqueta si quieres.</li>
+            <li>Guarda. Todos los productos activos mostrarán el descuento y el precio anterior tachado.</li>
+            <li>Para desactivarlo, vuelve a 0 y guarda.</li>
+          </ol>
+          <a href="/admin/ajustes" class="admin-btn admin-btn-ghost">Ir a Ajustes →</a>
+        </section>
+
+        <section class="admin-card guide-card">
+          <span class="guide-num">04</span>
+          <h3>Gestionar pedidos</h3>
+          <ol>
+            <li>Entra a <a href="/admin/pedidos">Pedidos</a>. Los nuevos aparecen primero.</li>
+            <li>Abre un pedido para ver cliente, dirección, productos y pago.</li>
+            <li>Descarga el PDF o reenvía el correo si hace falta.</li>
+            <li>Actualiza el estado: <strong>Confirmado → En preparación → Enviado → Entregado</strong>.</li>
+            <li>Usa la nota interna para guía, empaque u observaciones.</li>
+          </ol>
+        </section>
+
+        <section class="admin-card guide-card">
+          <span class="guide-num">05</span>
+          <h3>Envíos, pagos y datos de la tienda</h3>
+          <ol>
+            <li>En <a href="/admin/ajustes">Ajustes</a> cambia teléfono, WhatsApp, correo, dirección y horario.</li>
+            <li>Ajusta las tarifas de capital e interior y el monto de envío gratis.</li>
+            <li>Actualiza los tiempos de entrega y la nota de pago.</li>
+            <li>Guarda. Estos datos se usan en el checkout, los correos y el PDF.</li>
+          </ol>
+        </section>
+
+        <section class="admin-card guide-card">
+          <span class="guide-num">06</span>
+          <h3>Textos legales y páginas</h3>
+          <ol>
+            <li>Entra a <a href="/admin/paginas">Páginas / legal</a>.</li>
+            <li>Abre la página que quieras editar.</li>
+            <li>Usa <code>## Título</code> para subtítulos y <code>- texto</code> para listas.</li>
+            <li>Guarda. La página se actualiza al instante.</li>
+          </ol>
+        </section>
+
+        <section class="admin-card guide-card">
+          <span class="guide-num">07</span>
+          <h3>Imágenes y respaldos</h3>
+          <ol>
+            <li>En <a href="/admin/medios">Imágenes</a> puedes subir fotos y copiar su URL.</li>
+            <li>En <a href="/admin/ajustes">Ajustes</a> descarga un respaldo JSON de toda la tienda.</li>
+            <li>Exporta los pedidos a CSV para Excel.</li>
+          </ol>
+          <p class="guide-tip"><strong>Recomendación:</strong> descarga un respaldo cada semana o antes de hacer cambios grandes.</p>
+        </section>
+
+        <section class="admin-card guide-card guide-contact">
+          <span class="guide-num">08</span>
+          <h3>¿Necesitas ayuda técnica?</h3>
+          <p>Si algo no funciona o quieres cambiar el dominio, el correo o el diseño, escribe al soporte de la plataforma.</p>
+          <p><strong>WhatsApp:</strong> <%= settings.phone %><br><strong>Correo:</strong> <%= settings.email %></p>
+          <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener" class="admin-btn admin-btn-light">Escribir por WhatsApp</a>
+        </section>
+      </div>
+
+      <div class="admin-tip">
+        <strong>Regla de oro:</strong> después de cada cambio, abre la tienda en otra pestaña y revisa que el producto, precio o texto se vea como esperabas.
+      </div>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>
