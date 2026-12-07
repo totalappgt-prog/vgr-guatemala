@@ -12,7 +12,7 @@ Tienda y landing page de **VGR Guatemala** para importación y venta directa de 
 ### Tienda
 - Landing con hero, productos destacados, categorías, beneficios, testimonios, mayoristas y preguntas frecuentes.
 - Catálogo con búsqueda, filtros por categoría y orden por precio/novedad.
-- Página de producto con especificaciones, stock, galería, WhatsApp y productos relacionados.
+- Página de producto con hasta 3 fotos, carrusel con zoom, selector de colores, especificaciones, stock, WhatsApp y productos relacionados.
 - Carrito persistente en el navegador y drawer lateral.
 - Checkout con datos de contacto, entrega en capital/interior, departamento, municipio, NIT, notas y forma de pago.
 - Registro de pedido con número consecutivo `VGR-AÑO-####`, token de consulta y página de confirmación.
@@ -23,7 +23,8 @@ Tienda y landing page de **VGR Guatemala** para importación y venta directa de 
 
 ### Panel administrativo (`/admin`)
 - Resumen con ventas, pedidos pendientes, stock bajo y actividad de 7 días.
-- Productos: crear, editar, duplicar, ocultar, eliminar, stock, precio, precio anterior, destacado, imagen y especificaciones.
+- Productos: crear, editar, duplicar, ocultar, eliminar, stock, precio, precio anterior, destacado, hasta 3 fotos, colores disponibles y especificaciones.
+- Importación masiva por CSV compatible con Excel, plantilla descargable y exportación del catálogo actual.
 - Imágenes: subida a Cloudflare R2 (o disco local si R2 no está configurado), biblioteca y copia de URL.
 - Pedidos: filtros, detalle, PDF, reenvío de correo, cambio de estado con historial, notas internas y contacto directo por WhatsApp/correo.
 - Descuento general por porcentaje para todo el catálogo.
@@ -39,7 +40,7 @@ Tienda y landing page de **VGR Guatemala** para importación y venta directa de 
 - Cloudflare R2 (S3 API) para imágenes; servidas por la app en `/media/*` si no hay dominio público
 - Resend para correo transaccional
 - PDFKit para constancias de pedido
-- Sesión administrativa firmada (HMAC), contraseña con bcrypt, CSRF y rate limiting básico
+- Sesión administrativa firmada (HMAC) con 7 días de vigencia deslizante, contraseña con bcrypt, CSRF y rate limiting básico
 - Docker / Coolify
 
 ## Ejecutar en local

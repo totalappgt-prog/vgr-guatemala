@@ -68,7 +68,7 @@ function deepMerge(base, extra) {
 
 function seedDatabase() {
   const adminEmail = (process.env.ADMIN_EMAIL || 'gabrielpalma1237@gmail.com').trim().toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'VGR-Guatemala-2026';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'cambiar-esta-clave';
   return {
     version: 1,
     createdAt: new Date().toISOString(),
@@ -124,7 +124,7 @@ function load() {
 
   if (!db.settings.admin) {
     const adminEmail = (process.env.ADMIN_EMAIL || 'gabrielpalma1237@gmail.com').trim().toLowerCase();
-    const adminPassword = process.env.ADMIN_PASSWORD || 'VGR-Guatemala-2026';
+    const adminPassword = process.env.ADMIN_PASSWORD || 'cambiar-esta-clave';
     db.settings.admin = {
       email: adminEmail,
       passwordHash: bcrypt.hashSync(adminPassword, 10),
