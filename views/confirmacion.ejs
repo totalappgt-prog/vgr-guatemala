@@ -24,7 +24,7 @@
             <% order.items.forEach(function(it) { %>
               <div class="conf-item">
                 <img src="<%= it.image %>" alt="<%= it.name %>">
-                <div><strong><%= it.name %></strong><small>SKU <%= it.sku %> · <%= it.qty %> × <%= money(it.price) %></small></div>
+                <div><strong><%= it.name %></strong><small>SKU <%= it.sku %> · <%= it.qty %> × <%= money(it.price) %><% if (it.color) { %> · Color: <%= it.color %><% } %></small></div>
                 <span><%= money(it.total) %></span>
               </div>
             <% }); %>

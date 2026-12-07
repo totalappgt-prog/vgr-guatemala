@@ -13,21 +13,26 @@
 
   <section class="product-detail">
     <div class="container product-detail-grid">
-      <div class="product-gallery">
-        <div class="product-main-img">
-          <img id="mainProductImage" src="<%= product.image %>" alt="<%= product.name %>" fetchpriority="high">
+      <div class="product-gallery" data-product-gallery>
+        <div class="product-main-img" id="productMainImg" role="button" tabindex="0" aria-label="Ampliar imagen del producto">
+          <img id="mainProductImage" src="<%= product.images[0] %>" alt="<%= product.name %>" fetchpriority="high">
           <% if (product.discountPct > 0) { %><span class="badge badge-sale product-sale-badge">-<%= product.discountPct %>% OFF</span><% } %>
+          <% if (product.images.length > 1) { %>
+            <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Foto anterior">‹</button>
+            <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Foto siguiente">›</button>
+            <span class="carousel-counter" id="carouselCounter">1 / <%= product.images.length %></span>
+          <% } %>
+          <span class="gallery-zoom" aria-hidden="true">⤢</span>
         </div>
-        <% if (product.gallery && product.gallery.length) { %>
+        <% if (product.images.length > 1) { %>
           <div class="product-thumbs">
-            <button type="button" class="thumb active" data-gallery-src="<%= product.image %>"><img src="<%= product.image %>" alt="Miniatura 1"></button>
-            <% product.gallery.forEach(function(src, i) { %>
-              <button type="button" class="thumb" data-gallery-src="<%= src %>"><img src="<%= src %>" alt="Miniatura <%= i + 2 %>"></button>
+            <% product.images.forEach(function(src, i) { %>
+              <button type="button" class="thumb <%= i === 0 ? 'active' : '' %>" data-gallery-src="<%= src %>" aria-label="Ver foto <%= i + 1 %>"><img src="<%= src %>" alt="Miniatura <%= i + 1 %>"></button>
             <% }); %>
           </div>
         <% } %>
         <div class="product-gallery-note">
-          <span aria-hidden="true">◉</span> Producto original VGR · Fotografía de referencia
+          <span aria-hidden="true">◉</span> Producto original VGR · Fotografía de referencia · Desliza para ver más
         </div>
       </div>
 
@@ -36,6 +41,16 @@
         <h1><%= product.name %></h1>
         <div class="product-rating"><span class="stars">★★★★★</span> <span>Selección profesional</span></div>
         <p class="product-summary"><%= product.summary %></p>
+        <% if (product.specs && product.specs.length) { %>
+          <div class="product-highlights">
+            <% product.specs.slice(0, 3).forEach(function(spec) { %>
+              <span><strong><%= spec[0] %>:</strong> <%= spec[1] %></span>
+            <% }); %>
+          </div>
+        <% } %>
+        <% if (product.colors.length) { %>
+          <p class="selected-color-line">Color seleccionado: <strong id="selectedColorInline"><%= product.colors[0].name %></strong></p>
+        <% } %>
 
         <div class="product-buybox">
           <div class="product-price-lg">
@@ -43,6 +58,18 @@
             <% if (product.priceBefore > product.priceNow) { %><s><%= money(product.priceBefore) %></s><span class="save">Ahorras <%= money(product.priceBefore - product.priceNow) %></span><% } %>
           </div>
           <p class="price-note">Precio en quetzales (Q) · IVA incluido cuando aplica · Factura con NIT disponible.</p>
+
+          <% if (product.colors.length) { %>
+            <div class="color-picker">
+              <div class="color-picker-head"><span>Color disponible:</span><strong id="selectedColorName"><%= product.colors[0].name %></strong></div>
+              <div class="color-swatches" role="group" aria-label="Selecciona un color">
+                <% product.colors.forEach(function(color, i) { %>
+                  <button type="button" class="color-swatch <%= i === 0 ? 'active' : '' %>" style="--swatch:<%= color.hex %>" data-color="<%= color.name %>" aria-label="Color <%= color.name %>" title="<%= color.name %>"><span></span></button>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+          <input type="hidden" id="selectedColor" value="<%= product.colors.length ? product.colors[0].name : '' %>">
 
           <div class="stock-line">
             <span class="stock-dot <%= product.available ? 'in' : 'out' %>"></span>
@@ -62,7 +89,8 @@
                 data-name="<%= product.name %>"
                 data-price="<%= product.priceNow %>"
                 data-image="<%= product.image %>"
-                data-qty-source="#qtyInput">
+                data-qty-source="#qtyInput"
+                data-color-source="#selectedColor">
                 Agregar al carrito
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h2l2.2 11.2h10.9L21 8H7"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
               </button>
@@ -73,6 +101,7 @@
               data-price="<%= product.priceNow %>"
               data-image="<%= product.image %>"
               data-qty-source="#qtyInput"
+              data-color-source="#selectedColor"
               data-buy-now="1">Comprar ahora</button>
           <% } else { %>
             <div class="sold-out-box">
@@ -143,12 +172,19 @@
   <% } %>
 </main>
 
+<div class="product-lightbox" id="productLightbox" aria-hidden="true" role="dialog" aria-label="Imagen ampliada">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
+  <button type="button" class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Anterior">‹</button>
+  <img id="lightboxImage" src="<%= product.images[0] %>" alt="<%= product.name %>">
+  <button type="button" class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Siguiente">›</button>
+</div>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "<%= product.name.replace(/"/g, '\\"') %>",
-  "image": ["<%= storeUrl %><%= product.image %>"],
+  "image": [<% product.images.forEach(function(src, i) { %>"<%= storeUrl %><%= src %>"<%= i < product.images.length - 1 ? ',' : '' %><% }); %>],
   "description": "<%= product.summary.replace(/"/g, '\\"') %>",
   "sku": "<%= product.sku %>",
   "brand": { "@type": "Brand", "name": "VGR" },

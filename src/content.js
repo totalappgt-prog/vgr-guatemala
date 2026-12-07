@@ -282,6 +282,7 @@ const defaultProducts = [
     active: true,
     image: '/img/productos/vgr-v003-500.jpeg',
     gallery: [],
+    colors: [{ name: 'Dorado', hex: '#d4af37' }, { name: 'Negro', hex: '#111111' }],
     summary: 'Cortadora profesional de alto torque con pantalla LED, seis peines guía y batería recargable USB. Diseño gold/black para trabajo intensivo.',
     description: 'La VGR V-003 Muscular es una cortadora de alto rendimiento pensada para barberos que necesitan potencia constante y un acabado preciso. Su motor de 9000 RPM trabaja con cuchilla de precisión y ofrece varios niveles de corte. Incluye seis peines guía, aceite lubricante, cepillo de limpieza y cable de carga USB. La pantalla LED muestra la batería disponible para que nunca te sorprenda una carga baja a medio servicio.',
     specs: [
@@ -309,6 +310,7 @@ const defaultProducts = [
     active: true,
     image: '/img/productos/vgr-base-570.jpeg',
     gallery: [],
+    colors: [{ name: 'Verde azulado', hex: '#0f8f86' }, { name: 'Negro', hex: '#111111' }],
     summary: 'Cortadora inalámbrica 9000 RPM con base de carga, seis peines guía y acabado teal/negro. Lista para barbería profesional.',
     description: 'Diseñada para el barbero que trabaja sin pausas, esta cortadora VGR de 9000 RPM incluye una base de carga que mantiene la herramienta lista entre servicios. Su cuerpo ergonómico y su cuchilla de precisión permiten degradados limpios y definidos. Viene con seis peines guía, aceite, cepillo y cable de carga. El acabado teal sobre negro le da un look profesional y resistente.',
     specs: [
@@ -336,6 +338,7 @@ const defaultProducts = [
     active: true,
     image: '/img/productos/vgr-digital-650.jpeg',
     gallery: [],
+    colors: [{ name: 'Negro', hex: '#111111' }, { name: 'Cyan', hex: '#18d8c4' }],
     summary: 'Pantalla digital, velocidad 7000–9000 RPM, diez peines guía y base de carga. Control total para acabados de alta precisión.',
     description: 'La VGR Digital combina potencia y control en una sola herramienta. Su pantalla circular muestra velocidad, batería y estado de carga; el selector permite trabajar entre 7000 y 9000 RPM según el tipo de corte. Incluye diez peines guía, base de carga, adaptador, aceite y cepillo. Ideal para barberos que buscan un equipo versátil y profesional.',
     specs: [
@@ -363,6 +366,7 @@ const defaultProducts = [
     active: true,
     image: '/img/productos/vgr-stepless-675.jpeg',
     gallery: [],
+    colors: [{ name: 'Negro', hex: '#111111' }, { name: 'Cyan', hex: '#18d8c4' }],
     summary: 'Set completo con cortadora, trimmer, afeitadora y secador, más estación de carga. Todo el equipo profesional en una sola base.',
     description: 'El VGR Stepless Pro reúne cuatro herramientas esenciales para barbería en una presentación profesional: cortadora, trimmer de detalle, afeitadora y secador. La estación de carga mantiene todo organizado y listo para usar. Es una solución completa para barberías que buscan imagen, orden y rendimiento en el día a día. Incluye base de carga y accesorios según el empaque del fabricante.',
     specs: [
@@ -390,6 +394,7 @@ const defaultProducts = [
     active: true,
     image: '/img/productos/vgr-blue-700.jpeg',
     gallery: [],
+    colors: [{ name: 'Azul', hex: '#1e5aa8' }, { name: 'Plata', hex: '#c0c6c8' }],
     summary: 'Acabado blue steel, pantalla digital y motor de 9000 RPM. Una cortadora premium con presencia y precisión.',
     description: 'La VGR Blue Steel está pensada para quienes quieren una herramienta con personalidad y rendimiento. Su cuerpo con acabado metálico azul, pantalla digital y motor de 9000 RPM ofrecen un corte firme y consistente. Es ideal para degradados, trabajos de precisión y uso profesional diario. Incluye accesorios y empaque original del fabricante.',
     specs: [

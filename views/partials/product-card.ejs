@@ -11,6 +11,14 @@
   <div class="product-body">
     <p class="product-cat"><%= product.category %></p>
     <h3><a href="<%= product.url %>"><%= product.name %></a></h3>
+    <% if (product.colors && product.colors.length) { %>
+      <div class="card-colors" aria-label="Colores disponibles">
+        <% product.colors.slice(0, 4).forEach(function(color) { %>
+          <span style="--swatch:<%= color.hex %>" title="<%= color.name %>" aria-label="<%= color.name %>"></span>
+        <% }); %>
+        <% if (product.colors.length > 4) { %><small>+<%= product.colors.length - 4 %></small><% } %>
+      </div>
+    <% } %>
     <div class="product-price">
       <strong><%= money(product.priceNow) %></strong>
       <% if (product.priceBefore > product.priceNow) { %><s><%= money(product.priceBefore) %></s><% } %>

@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 const store = require('./store');
 
 const COOKIE = 'vgr_admin';
-const MAX_AGE = 1000 * 60 * 60 * 12;
+const MAX_AGE = 1000 * 60 * 60 * 24 * 7;
 const SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 function sign(value) {
@@ -51,11 +51,25 @@ function clearSession(res) {
   res.clearCookie(COOKIE, { path: '/' });
 }
 
+function refreshSession(res, session) {
+  res.cookie(COOKIE, encode({ ...session, exp: Date.now() + MAX_AGE }), {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: MAX_AGE,
+    path: '/'
+  });
+}
+
 function loadAdmin(req, res, next) {
   const session = decode(req.cookies ? req.cookies[COOKIE] : '');
   if (session && session.exp > Date.now()) {
     req.admin = session;
     res.locals.admin = session;
+    // Renueva la sesión mientras el administrador esté trabajando.
+    if (req.path.startsWith('/admin') && !req.path.startsWith('/admin/login')) {
+      refreshSession(res, session);
+    }
   }
   next();
 }
@@ -75,14 +89,10 @@ function requireAdminApi(req, res, next) {
 
 function csrfProtect(req, res, next) {
   if (req.method !== 'POST') return next();
-  if (!req.admin) return res.status(401).send('Sesión expirada');
+  if (!req.admin) return res.redirect('/admin/login?expired=1');
   const token = req.body && req.body._csrf;
   if (!token || token !== req.admin.csrf) {
-    return res.status(403).render('error', {
-      title: 'Solicitud rechazada',
-      code: 403,
-      message: 'La sesión de seguridad expiró o el formulario no es válido. Vuelve a intentarlo.'
-    });
+    return res.redirect('/admin/login?expired=1');
   }
   next();
 }
@@ -91,7 +101,8 @@ function checkCredentials(email, password) {
   const admin = store.settings().admin;
   if (!admin) return false;
   const cleanEmail = String(email || '').trim().toLowerCase();
-  if (cleanEmail !== admin.email && cleanEmail !== 'admin') return false;
+  const aliases = ['admin', 'gabriel', 'vgr'];
+  if (cleanEmail !== admin.email && !aliases.includes(cleanEmail)) return false;
   return bcrypt.compareSync(String(password || ''), admin.passwordHash);
 }
 

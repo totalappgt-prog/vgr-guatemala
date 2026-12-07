@@ -1,0 +1,61 @@
+<%- include('partials/head', { adminTitle: 'Importar productos' }) %>
+<div class="admin-shell">
+  <%- include('partials/sidebar') %>
+  <main class="admin-main">
+    <%- include('partials/topbar', { adminTitle: 'Importar productos' }) %>
+    <div class="admin-content">
+      <%- include('partials/alerts') %>
+
+      <div class="admin-grid-2">
+        <section class="admin-card">
+          <div class="admin-card-head"><div><h2>Subir archivo CSV</h2><p>Puedes crearlo en Excel y guardarlo como CSV UTF-8.</p></div><span class="chip">Masivo</span></div>
+          <form method="post" action="/admin/importar" enctype="multipart/form-data" class="admin-fields">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <label class="afield"><span>Archivo CSV</span><input type="file" name="csv" accept=".csv,text/csv" required></label>
+            <button class="admin-btn admin-btn-dark" type="submit">Importar productos</button>
+          </form>
+          <p class="admin-help">Si el SKU ya existe, el producto se actualiza. Si no existe, se crea uno nuevo. Las imágenes del CSV deben ser URLs públicas; para subir archivos usa el formulario de cada producto o la biblioteca de imágenes.</p>
+        </section>
+
+        <section class="admin-card admin-card-dark">
+          <div class="admin-card-head"><div><h2>Empieza con la plantilla</h2><p>Descarga, llena en Excel y vuelve a subir.</p></div></div>
+          <p class="small-text" style="color:rgba(255,255,255,.55);font-size:10.5px;">La plantilla ya trae los encabezados y dos filas de ejemplo. No cambies los nombres de las columnas.</p>
+          <div class="system-actions">
+            <a href="/admin/importar/plantilla.csv" class="admin-btn admin-btn-light">Descargar plantilla CSV</a>
+            <a href="/admin/export/productos.csv" class="admin-btn admin-btn-ghost">Exportar catálogo actual</a>
+          </div>
+        </section>
+      </div>
+
+      <section class="admin-card">
+        <div class="admin-card-head"><div><h2>Columnas del archivo</h2><p>Así se interpreta cada dato</p></div></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table import-table">
+            <thead><tr><th>Columna</th><th>Obligatoria</th><th>Ejemplo / formato</th></tr></thead>
+            <tbody>
+              <tr><td><strong>nombre</strong></td><td>Sí</td><td>Máquina Cortadora VGR V-003</td></tr>
+              <tr><td><strong>categoria</strong></td><td>No</td><td>Máquinas, Sets, Barbería...</td></tr>
+              <tr><td><strong>precio</strong></td><td>Sí</td><td>500</td></tr>
+              <tr><td><strong>precio_anterior</strong></td><td>No</td><td>600 (para mostrar oferta)</td></tr>
+              <tr><td><strong>stock</strong></td><td>No</td><td>10</td></tr>
+              <tr><td><strong>sku</strong></td><td>No</td><td>VGR-V003 (sirve para actualizar)</td></tr>
+              <tr><td><strong>etiqueta</strong></td><td>No</td><td>Nuevo, Más vendida...</td></tr>
+              <tr><td><strong>resumen</strong></td><td>No</td><td>Frase corta para la tarjeta</td></tr>
+              <tr><td><strong>descripcion</strong></td><td>No</td><td>Descripción completa</td></tr>
+              <tr><td><strong>especificaciones</strong></td><td>No</td><td>Potencia: 9000 RPM | Batería: Recargable</td></tr>
+              <tr><td><strong>colores</strong></td><td>No</td><td>Rojo:#d62828 | Negro:#111111 | Dorado:#d4af37</td></tr>
+              <tr><td><strong>destacado</strong></td><td>No</td><td>si / no</td></tr>
+              <tr><td><strong>activo</strong></td><td>No</td><td>si / no</td></tr>
+              <tr><td><strong>imagen1, imagen2, imagen3</strong></td><td>No</td><td>https://... (máximo 3 fotos)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="admin-tip">
+        <strong>Consejo:</strong> para actualizar precios o stock de muchos productos, exporta el catálogo, cambia solo esas columnas en Excel y vuelve a importar el CSV. El SKU es la llave para actualizar sin duplicar.
+      </div>
+    </div>
+    <%- include('partials/foot') %>
+  </main>
+</div>

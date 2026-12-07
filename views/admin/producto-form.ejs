@@ -1,4 +1,5 @@
 <% const p = product || {}; %>
+<% const productImages = (p.images && p.images.length) ? p.images : [p.image, ...(p.gallery || [])].filter(Boolean); %>
 <%- include('partials/head', { adminTitle: product ? 'Editar producto' : 'Nuevo producto' }) %>
 <div class="admin-shell">
   <%- include('partials/sidebar') %>
@@ -42,18 +43,40 @@
             </section>
 
             <section class="admin-card">
-              <div class="admin-card-head"><div><h2>Imagen del producto</h2><p>Sube una foto o pega una URL</p></div></div>
-              <div class="image-editor">
-                <div class="image-preview">
-                  <img src="<%= p.image || '/img/marca/hero-set.jpg' %>" alt="Vista previa" id="imagePreview">
-                  <span>Vista previa</span>
-                </div>
-                <div class="image-fields">
-                  <label class="afield"><span>Subir nueva imagen (JPG, PNG, WEBP · máx. 6 MB)</span><input type="file" name="imageFile" accept="image/jpeg,image/png,image/webp,image/gif" data-preview="#imagePreview"></label>
-                  <label class="afield"><span>O pega una URL / ruta</span><input type="text" name="imageUrl" value="<%= p.image || '' %>" placeholder="/img/productos/foto.jpg o https://..."></label>
-                  <label class="afield"><span>Galería adicional (una URL por línea)</span><textarea name="gallery" rows="2" placeholder="https://..."><%= (p.gallery || []).join('\n') %></textarea></label>
-                </div>
+              <div class="admin-card-head"><div><h2>Fotos del producto</h2><p>Hasta 3 fotos. La primera es la principal del catálogo.</p></div><span class="chip">Máx. 3</span></div>
+              <div class="image-slots">
+                <% [1, 2, 3].forEach(function(n) { %>
+                  <div class="image-slot">
+                    <div class="slot-preview"><img src="<%= productImages[n - 1] || '/img/placeholder.svg' %>" alt="Foto <%= n %>" id="slotPreview<%= n %>"></div>
+                    <span class="slot-label">Foto <%= n %><%= n === 1 ? ' · Principal' : '' %></span>
+                    <label class="afield"><span>Subir archivo (máx. 6 MB)</span><input type="file" name="image<%= n %>" accept="image/jpeg,image/png,image/webp,image/gif" data-preview="#slotPreview<%= n %>"></label>
+                    <label class="afield"><span>O pega una URL</span><input type="text" name="imageUrl<%= n %>" value="<%= productImages[n - 1] || '' %>" placeholder="https://..."></label>
+                  </div>
+                <% }); %>
               </div>
+              <p class="admin-help">Consejo: usa fotos cuadradas o verticales con fondo limpio. Si no subes una nueva, se conserva la URL actual.</p>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Colores disponibles</h2><p>Se muestran como rueditas al lado de la descripción y el cliente elige uno.</p></div><span class="chip">Máx. 8</span></div>
+              <div id="colorRows" class="color-rows">
+                <% (p.colors || []).forEach(function(color) { %>
+                  <div class="color-row">
+                    <input type="color" name="colorHex" value="<%= color.hex %>" aria-label="Color">
+                    <input type="text" name="colorName" value="<%= color.name %>" placeholder="Ej. Rojo" aria-label="Nombre del color">
+                    <button type="button" class="color-remove" data-remove-color aria-label="Quitar color">✕</button>
+                  </div>
+                <% }); %>
+              </div>
+              <button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" id="addColor">+ Agregar color</button>
+              <p class="admin-help">Ejemplo: nombre “Rojo” y color #d62828. El color seleccionado aparecerá en el carrito, el pedido y el PDF.</p>
+              <template id="colorTemplate">
+                <div class="color-row">
+                  <input type="color" name="colorHex" value="#111111" aria-label="Color">
+                  <input type="text" name="colorName" value="" placeholder="Ej. Rojo" aria-label="Nombre del color">
+                  <button type="button" class="color-remove" data-remove-color aria-label="Quitar color">✕</button>
+                </div>
+              </template>
             </section>
           </div>
 
@@ -63,7 +86,9 @@
               <label class="toggle-row"><span><strong>Visible en la tienda</strong><small>Los clientes pueden verlo y comprarlo</small></span><input type="checkbox" name="active" <%= p.active !== false ? 'checked' : '' %>></label>
               <label class="toggle-row"><span><strong>Destacado</strong><small>Aparece en la página de inicio</small></span><input type="checkbox" name="featured" <%= p.featured ? 'checked' : '' %>></label>
               <button type="submit" class="admin-btn admin-btn-dark admin-btn-block">Guardar producto</button>
+              <% if (!product) { %><button type="submit" name="after" value="new" class="admin-btn admin-btn-ghost admin-btn-block">Guardar y crear otro</button><% } %>
               <% if (product) { %><a href="/producto/<%= product.slug %>" target="_blank" class="admin-btn admin-btn-ghost admin-btn-block">Ver en la tienda ↗</a><% } %>
+              <a href="/admin/importar" class="admin-btn admin-btn-ghost admin-btn-block">Importar varios con CSV</a>
             </section>
 
             <% if (product) { %>

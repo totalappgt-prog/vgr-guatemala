@@ -11,6 +11,7 @@ const compression = require('compression');
 const cookieParser = require('cookie-parser');
 const multer = require('multer');
 const rateLimit = require('express-rate-limit');
+const { parse: parseCsv } = require('csv-parse/sync');
 
 const store = require('./store');
 const storage = require('./storage');
@@ -165,6 +166,107 @@ const upload = multer({
   }
 });
 
+const csvUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 3 * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, cb) => {
+    if (/\.csv$/i.test(file.originalname || '') || /csv|text|vnd\.ms-excel/i.test(file.mimetype || '')) return cb(null, true);
+    cb(new Error('Sube un archivo CSV (por ejemplo, exportado desde Excel).'));
+  }
+}).single('csv');
+
+const productUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 6 * 1024 * 1024, files: 3 },
+  fileFilter: (req, file, cb) => {
+    if (!/^image\/(jpeg|jpg|png|webp|gif|svg\+xml)$/.test(file.mimetype)) {
+      return cb(new Error('Formato de imagen no permitido. Usa JPG, PNG, WEBP o GIF.'));
+    }
+    cb(null, true);
+  }
+}).fields([
+  { name: 'image1', maxCount: 1 },
+  { name: 'image2', maxCount: 1 },
+  { name: 'image3', maxCount: 1 }
+]);
+
+function parseProductColors(body) {
+  const names = [].concat(body.colorName || []);
+  const hexes = [].concat(body.colorHex || []);
+  const colors = [];
+  for (let i = 0; i < names.length; i++) {
+    const name = String(names[i] || '').trim().slice(0, 30);
+    const hex = String(hexes[i] || '').trim();
+    if (!name || !/^#[0-9a-f]{6}$/i.test(hex)) continue;
+    if (colors.some((c) => c.name.toLowerCase() === name.toLowerCase())) continue;
+    colors.push({ name, hex: hex.toLowerCase() });
+    if (colors.length >= 8) break;
+  }
+  return colors;
+}
+
+async function resolveProductImages(req, body, existing) {
+  const files = req.files || {};
+  const images = [];
+  for (let i = 1; i <= 3; i++) {
+    const file = files['image' + i] && files['image' + i][0];
+    const url = String(body['imageUrl' + i] || '').trim();
+    if (file) {
+      const up = await storage.uploadBuffer(file.buffer, file.originalname, 'productos', file.mimetype);
+      images.push(up.url);
+      store.get().media.unshift({
+        id: 'med_' + crypto.randomBytes(6).toString('hex'), key: up.key, url: up.url,
+        name: file.originalname, size: file.size, storage: up.storage, createdAt: new Date().toISOString()
+      });
+    } else if (url) {
+      images.push(url);
+    }
+  }
+  // Si el formulario no envía slots nuevos, conserva las imágenes existentes.
+  if (!images.length && existing) {
+    images.push(...[existing.image, ...(existing.gallery || [])].filter(Boolean));
+  }
+  return {
+    image: images.slice(0, 3)[0] || '/img/placeholder.svg',
+    gallery: images.slice(1, 3)
+  };
+}
+
+function parseSpecsText(text) {
+  return String(text || '')
+    .split(/\||\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const i = line.indexOf(':');
+      if (i < 0) return null;
+      const key = line.slice(0, i).trim();
+      const value = line.slice(i + 1).trim();
+      return key && value ? [key, value] : null;
+    })
+    .filter(Boolean)
+    .slice(0, 20);
+}
+
+function parseColorsText(text) {
+  const colors = [];
+  for (const item of String(text || '').split(/\||\n|;/)) {
+    const [rawName, rawHex] = item.split(':');
+    const name = String(rawName || '').trim().slice(0, 30);
+    const hex = String(rawHex || '').trim();
+    if (!name || !/^#[0-9a-f]{6}$/i.test(hex)) continue;
+    if (colors.some((c) => c.name.toLowerCase() === name.toLowerCase())) continue;
+    colors.push({ name, hex: hex.toLowerCase() });
+    if (colors.length >= 8) break;
+  }
+  return colors;
+}
+
+function csvTruthy(value, fallback = false) {
+  if (value == null || value === '') return fallback;
+  return ['si', 'sí', '1', 'true', 'x', 'yes', 'activo'].includes(String(value).trim().toLowerCase());
+}
+
 /* ============================================================
    TIENDA PÚBLICA
    ============================================================ */
@@ -303,8 +405,8 @@ ${products.map((p) => `<url><loc>${base}/producto/${encodeURIComponent(p.slug)}<
 app.get('/api/products', (req, res) => {
   const list = store.decoratedProducts({ activeOnly: true }).map((p) => ({
     id: p.id, slug: p.slug, name: p.name, category: p.category, price: p.priceNow,
-    priceBefore: p.priceBefore, image: p.image, stock: p.stock, available: p.available,
-    summary: p.summary, sku: p.sku
+    priceBefore: p.priceBefore, image: p.image, images: p.images, colors: p.colors,
+    stock: p.stock, available: p.available, summary: p.summary, sku: p.sku
   }));
   res.json({ ok: true, products: list, settings: {
     shippingCapital: store.settings().shippingCapital,
@@ -381,7 +483,12 @@ const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 12, standardHead
 
 app.get('/admin/login', (req, res) => {
   if (req.admin) return res.redirect('/admin');
-  res.render('admin/login', { error: null, next: String(req.query.next || '/admin'), adminPage: 'login' });
+  const expired = req.query.expired === '1';
+  res.render('admin/login', {
+    error: expired ? 'Tu sesión expiró por seguridad. Ingresa de nuevo y vuelve a guardar el producto.' : null,
+    next: String(req.query.next || '/admin'),
+    adminPage: 'login'
+  });
 });
 
 app.post('/admin/login', loginLimiter, (req, res) => {
@@ -431,22 +538,14 @@ app.get('/admin/productos/:id', (req, res, next) => {
   adminRender(res, 'producto-form', { product, ok: req.query.ok, err: req.query.err });
 });
 
-app.post('/admin/productos', upload.single('imageFile'), auth.csrfProtect, async (req, res) => {
+app.post('/admin/productos', productUpload, auth.csrfProtect, async (req, res) => {
   try {
     const b = req.body;
     const name = String(b.name || '').trim();
     if (name.length < 3) throw new Error('El nombre del producto es obligatorio.');
     const price = Math.max(0, Number(b.price) || 0);
     if (!price) throw new Error('El precio debe ser mayor que cero.');
-    let image = String(b.imageUrl || '').trim();
-    if (req.file) {
-      const up = await storage.uploadBuffer(req.file.buffer, req.file.originalname, 'productos', req.file.mimetype);
-      image = up.url;
-      const db = store.get();
-      db.media.unshift({ id: 'med_' + crypto.randomBytes(6).toString('hex'), key: up.key, url: up.url, name: req.file.originalname, size: req.file.size, storage: up.storage, createdAt: new Date().toISOString() });
-      store.save();
-    }
-    if (!image) image = '/img/marca/hero-set.jpg';
+    const images = await resolveProductImages(req, b, null);
     const product = {
       id: 'p_' + crypto.randomBytes(7).toString('hex'),
       slug: uniqueSlug(b.slug || name),
@@ -460,8 +559,9 @@ app.post('/admin/productos', upload.single('imageFile'), auth.csrfProtect, async
       badge: String(b.badge || '').trim(),
       featured: b.featured === 'on',
       active: b.active === 'on',
-      image,
-      gallery: String(b.gallery || '').split(/[\n,]+/).map((s) => s.trim()).filter(Boolean),
+      image: images.image,
+      gallery: images.gallery,
+      colors: parseProductColors(b),
       summary: String(b.summary || '').trim(),
       description: String(b.description || '').trim(),
       specs: String(b.specs || '').split('\n').map((line) => {
@@ -474,13 +574,14 @@ app.post('/admin/productos', upload.single('imageFile'), auth.csrfProtect, async
     };
     store.get().products.unshift(product);
     store.save();
+    if (b.after === 'new') return redirectMsg(res, '/admin/productos/nuevo', 'ok', 'Producto guardado. Puedes crear el siguiente.');
     redirectMsg(res, '/admin/productos', 'ok', 'Producto creado correctamente.');
   } catch (err) {
     redirectMsg(res, '/admin/productos/nuevo', 'err', err.message);
   }
 });
 
-app.post('/admin/productos/:id', upload.single('imageFile'), auth.csrfProtect, async (req, res) => {
+app.post('/admin/productos/:id', productUpload, auth.csrfProtect, async (req, res) => {
   try {
     const product = store.get().products.find((p) => p.id === req.params.id);
     if (!product) throw new Error('Producto no encontrado.');
@@ -489,13 +590,7 @@ app.post('/admin/productos/:id', upload.single('imageFile'), auth.csrfProtect, a
     if (name.length < 3) throw new Error('El nombre del producto es obligatorio.');
     const price = Math.max(0, Number(b.price) || 0);
     if (!price) throw new Error('El precio debe ser mayor que cero.');
-    let image = String(b.imageUrl || '').trim();
-    if (req.file) {
-      const up = await storage.uploadBuffer(req.file.buffer, req.file.originalname, 'productos', req.file.mimetype);
-      image = up.url;
-      const db = store.get();
-      db.media.unshift({ id: 'med_' + crypto.randomBytes(6).toString('hex'), key: up.key, url: up.url, name: req.file.originalname, size: req.file.size, storage: up.storage, createdAt: new Date().toISOString() });
-    }
+    const images = await resolveProductImages(req, b, product);
     Object.assign(product, {
       name,
       slug: uniqueSlug(b.slug || name, product.id),
@@ -508,8 +603,9 @@ app.post('/admin/productos/:id', upload.single('imageFile'), auth.csrfProtect, a
       badge: String(b.badge || '').trim(),
       featured: b.featured === 'on',
       active: b.active === 'on',
-      image: image || product.image,
-      gallery: String(b.gallery || '').split(/[\n,]+/).map((s) => s.trim()).filter(Boolean),
+      image: images.image,
+      gallery: images.gallery,
+      colors: parseProductColors(b),
       summary: String(b.summary || '').trim(),
       description: String(b.description || '').trim(),
       specs: String(b.specs || '').split('\n').map((line) => {
@@ -781,6 +877,112 @@ app.post('/admin/mensajes/:id/eliminar', auth.csrfProtect, (req, res) => {
 
 app.get('/admin/ayuda', (req, res) => {
   adminRender(res, 'ayuda', { ok: req.query.ok, err: req.query.err });
+});
+
+app.get('/admin/importar', (req, res) => {
+  adminRender(res, 'importar', { ok: req.query.ok, err: req.query.err });
+});
+
+app.get('/admin/importar/plantilla.csv', (req, res) => {
+  const headers = ['nombre', 'categoria', 'precio', 'precio_anterior', 'stock', 'sku', 'etiqueta', 'resumen', 'descripcion', 'especificaciones', 'colores', 'destacado', 'activo', 'imagen1', 'imagen2', 'imagen3'];
+  const rows = [
+    headers,
+    ['Máquina Cortadora VGR de prueba', 'Máquinas', '500', '0', '10', 'VGR-PRUEBA-1', 'Nuevo', 'Cortadora profesional de ejemplo.', 'Descripción completa del producto.', 'Potencia: 9000 RPM | Batería: Recargable', 'Negro:#111111 | Dorado:#d4af37', 'si', 'si', 'https://ejemplo.com/foto1.jpg', 'https://ejemplo.com/foto2.jpg', ''],
+    ['Set de prueba 4 en 1', 'Sets', '675', '0', '6', 'VGR-PRUEBA-2', 'Edición Pro', 'Set completo de ejemplo.', 'Descripción del set.', 'Incluye: 4 herramientas | Estación: Carga múltiple', 'Negro:#111111', 'no', 'si', '', '', '']
+  ];
+  const csv = '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="plantilla-productos-vgr.csv"');
+  res.send(csv);
+});
+
+app.get('/admin/export/productos.csv', (req, res) => {
+  const headers = ['nombre', 'categoria', 'precio', 'precio_anterior', 'stock', 'sku', 'etiqueta', 'resumen', 'descripcion', 'especificaciones', 'colores', 'destacado', 'activo', 'imagen1', 'imagen2', 'imagen3'];
+  const rows = [headers];
+  for (const p of store.get().products) {
+    const imgs = [p.image, ...(p.gallery || [])].filter(Boolean);
+    rows.push([
+      p.name, p.category, p.price, p.compareAt || 0, p.stock, p.sku || '', p.badge || '',
+      p.summary || '', p.description || '',
+      (p.specs || []).map((s) => `${s[0]}: ${s[1]}`).join(' | '),
+      (p.colors || []).map((c) => `${c.name}:${c.hex}`).join(' | '),
+      p.featured ? 'si' : 'no', p.active !== false ? 'si' : 'no',
+      imgs[0] || '', imgs[1] || '', imgs[2] || ''
+    ]);
+  }
+  const csv = '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="productos-vgr-${new Date().toISOString().slice(0, 10)}.csv"`);
+  res.send(csv);
+});
+
+app.post('/admin/importar', csvUpload, auth.csrfProtect, (req, res) => {
+  try {
+    if (!req.file) throw new Error('Selecciona un archivo CSV.');
+    const text = req.file.buffer.toString('utf8');
+    const rows = parseCsv(text, { columns: true, skip_empty_lines: true, trim: true, bom: true, relax_column_count: true });
+    if (!rows.length) throw new Error('El CSV está vacío.');
+    const db = store.get();
+    let created = 0;
+    let updated = 0;
+    const errors = [];
+    rows.forEach((row, idx) => {
+      try {
+        const name = String(row.nombre || row.name || '').trim();
+        if (name.length < 3) throw new Error('falta el nombre');
+        const price = Math.max(0, Number(String(row.precio || row.price || '').replace(/[^0-9.]/g, '')) || 0);
+        if (!price) throw new Error('precio inválido');
+        const sku = String(row.sku || '').trim();
+        const images = [row.imagen1, row.imagen2, row.imagen3].map((v) => String(v || '').trim()).filter(Boolean).slice(0, 3);
+        const category = String(row.categoria || row.category || 'Máquinas').trim();
+        const fields = {
+          name,
+          shortName: String(row.nombre_corto || row.short_name || name).trim(),
+          category,
+          price,
+          compareAt: Math.max(0, Number(String(row.precio_anterior || row.compare_at || '').replace(/[^0-9.]/g, '')) || 0),
+          stock: Math.max(0, Math.floor(Number(row.stock) || 0)),
+          sku,
+          badge: String(row.etiqueta || row.badge || '').trim(),
+          featured: csvTruthy(row.destacado || row.featured, false),
+          active: csvTruthy(row.activo || row.active, true),
+          summary: String(row.resumen || row.summary || '').trim(),
+          description: String(row.descripcion || row.description || '').trim(),
+          specs: parseSpecsText(row.especificaciones || row.specs || ''),
+          colors: parseColorsText(row.colores || row.colors || '')
+        };
+        if (!db.settings.categories.includes(category)) db.settings.categories.push(category);
+        const existing = sku ? db.products.find((p) => p.sku && p.sku.toLowerCase() === sku.toLowerCase()) : null;
+        if (existing) {
+          Object.assign(existing, fields, {
+            image: images[0] || existing.image,
+            gallery: images.length > 1 ? images.slice(1, 3) : existing.gallery,
+            updatedAt: new Date().toISOString()
+          });
+          updated += 1;
+        } else {
+          db.products.unshift({
+            id: 'p_' + crypto.randomBytes(7).toString('hex'),
+            slug: uniqueSlug(row.slug || name),
+            ...fields,
+            image: images[0] || '/img/placeholder.svg',
+            gallery: images.slice(1, 3),
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          });
+          created += 1;
+        }
+      } catch (err) {
+        errors.push(`Fila ${idx + 2}: ${err.message}`);
+      }
+    });
+    store.save();
+    const summary = `Importación lista: ${created} productos creados y ${updated} actualizados.`;
+    if (errors.length) return redirectMsg(res, '/admin/importar', 'err', summary + ' Errores: ' + errors.slice(0, 4).join(' · '));
+    redirectMsg(res, '/admin/importar', 'ok', summary);
+  } catch (err) {
+    redirectMsg(res, '/admin/importar', 'err', 'No se pudo importar: ' + err.message);
+  }
 });
 
 app.get('/admin/export/pedidos.csv', (req, res) => {

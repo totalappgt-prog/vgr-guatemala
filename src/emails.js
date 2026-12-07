@@ -14,7 +14,7 @@ function itemsRows(order) {
   return (order.items || []).map((it, i) => `
     <tr>
       <td style="padding:10px 12px;border-bottom:1px solid #e6ebe9;font:13px Arial,sans-serif;color:#141718;${i % 2 ? 'background:#f8faf9;' : ''}">
-        <strong>${esc(it.name)}</strong><br><span style="color:#7a8486;font-size:11px">${esc(it.sku || '')}</span>
+        <strong>${esc(it.name)}</strong>${it.color ? `<br><span style="color:#0d9b8c;font-size:11px">Color: ${esc(it.color)}</span>` : ''}<br><span style="color:#7a8486;font-size:11px">${esc(it.sku || '')}</span>
       </td>
       <td style="padding:10px 12px;border-bottom:1px solid #e6ebe9;font:13px Arial,sans-serif;color:#141718;text-align:center;${i % 2 ? 'background:#f8faf9;' : ''}">${it.qty}</td>
       <td style="padding:10px 12px;border-bottom:1px solid #e6ebe9;font:13px Arial,sans-serif;color:#141718;text-align:right;${i % 2 ? 'background:#f8faf9;' : ''}">${money(it.total)}</td>

@@ -19,8 +19,9 @@
           <ol>
             <li>Entra a <a href="/admin/productos">Productos</a> y pulsa <strong>+ Nuevo producto</strong>.</li>
             <li>Escribe el nombre, categoría, precio y stock.</li>
-            <li>Sube una foto (JPG, PNG o WEBP) o pega una URL.</li>
+            <li>Sube hasta 3 fotos (la primera es la principal) o pega sus URLs.</li>
             <li>Completa el resumen y las especificaciones (una por línea, formato <code>Clave: Valor</code>).</li>
+            <li>Agrega los colores disponibles con su nombre y ruedita de color.</li>
             <li>Marca <strong>Visible en la tienda</strong> y guarda.</li>
           </ol>
           <a href="/admin/productos/nuevo" class="admin-btn admin-btn-dark">Crear producto →</a>
@@ -94,8 +95,32 @@
           <p class="guide-tip"><strong>Recomendación:</strong> descarga un respaldo cada semana o antes de hacer cambios grandes.</p>
         </section>
 
-        <section class="admin-card guide-card guide-contact">
+        <section class="admin-card guide-card">
           <span class="guide-num">08</span>
+          <h3>Fotos y colores del producto</h3>
+          <ol>
+            <li>Cada producto acepta hasta <strong>3 fotos</strong>.</li>
+            <li>La foto 1 es la que aparece en el catálogo; las fotos 2 y 3 se ven en el carrusel del detalle.</li>
+            <li>En <strong>Colores disponibles</strong>, agrega el nombre y el color con la ruedita.</li>
+            <li>El cliente elige el color y este aparece en el carrito, el pedido, el correo y el PDF.</li>
+          </ol>
+        </section>
+
+        <section class="admin-card guide-card">
+          <span class="guide-num">09</span>
+          <h3>Subir varios productos con CSV</h3>
+          <ol>
+            <li>Entra a <a href="/admin/importar">Importar CSV</a>.</li>
+            <li>Descarga la plantilla y ábrela en Excel.</li>
+            <li>Llena una fila por producto. Para actualizar, usa el mismo SKU.</li>
+            <li>Guarda como <strong>CSV UTF-8</strong> y súbelo.</li>
+            <li>También puedes exportar el catálogo actual, editarlo y volver a importarlo.</li>
+          </ol>
+          <a href="/admin/importar" class="admin-btn admin-btn-dark">Ir a importar →</a>
+        </section>
+
+        <section class="admin-card guide-card guide-contact">
+          <span class="guide-num">10</span>
           <h3>¿Necesitas ayuda técnica?</h3>
           <p>Si algo no funciona o quieres cambiar el dominio, el correo o el diseño, escribe al soporte de la plataforma.</p>
           <p><strong>WhatsApp:</strong> <%= settings.phone %><br><strong>Correo:</strong> <%= settings.email %></p>

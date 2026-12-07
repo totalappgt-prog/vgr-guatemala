@@ -53,6 +53,31 @@
       });
     });
 
+    const passToggle = $('#togglePassword');
+    const passInput = $('#adminPassword');
+    if (passToggle && passInput) {
+      passToggle.addEventListener('click', () => {
+        const show = passInput.type === 'password';
+        passInput.type = show ? 'text' : 'password';
+        passToggle.textContent = show ? 'Ocultar' : 'Ver';
+      });
+    }
+
+    const colorRows = $('#colorRows');
+    const colorTemplate = $('#colorTemplate');
+    const addColor = $('#addColor');
+    if (addColor && colorRows && colorTemplate) {
+      addColor.addEventListener('click', () => {
+        if (colorRows.querySelectorAll('.color-row').length >= 8) return;
+        const node = colorTemplate.content.cloneNode(true);
+        colorRows.appendChild(node);
+      });
+      colorRows.addEventListener('click', (e) => {
+        const remove = e.target.closest('[data-remove-color]');
+        if (remove) remove.closest('.color-row').remove();
+      });
+    }
+
     $$('[data-copy]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const value = btn.dataset.copy;

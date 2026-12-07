@@ -143,7 +143,8 @@ function buildOrderPdf(order, settings) {
     items.forEach((it, idx) => {
       doc.font(FONT_REGULAR).fontSize(8);
       const nameH = doc.heightOfString(it.name, { width: widths.desc });
-      const rowH = Math.max(30, nameH + 14);
+      const colorH = it.color ? 9 : 0;
+      const rowH = Math.max(30, nameH + colorH + 14);
       if (y + rowH > 640) {
         doc.addPage();
         header();
@@ -159,6 +160,9 @@ function buildOrderPdf(order, settings) {
       }
       if (idx % 2 === 1) doc.rect(left, y, contentW, rowH).fill('#f7f9f8');
       doc.fillColor(INK).font(FONT_BOLD).fontSize(8).text(it.name, cols.desc, y + 6, { width: widths.desc });
+      if (it.color) {
+        doc.fillColor(MUTED).font(FONT_REGULAR).fontSize(6.5).text('Color: ' + it.color, cols.desc, y + 6 + nameH + 2, { width: widths.desc });
+      }
       doc.fillColor(MUTED).font(FONT_REGULAR).fontSize(7).text(it.sku || '—', cols.sku, y + 7, { width: widths.sku });
       doc.fillColor(INK).font(FONT_REGULAR).fontSize(8).text(String(it.qty), cols.qty, y + 7, { width: widths.qty, align: 'right' });
       doc.text(money(it.price), cols.price, y + 7, { width: widths.price, align: 'right' });

@@ -42,25 +42,42 @@ function normalizeItems(rawItems) {
   for (const raw of rawItems) {
     const id = clean(raw && raw.id, 60);
     const qty = Math.floor(Number(raw && raw.qty));
+    const color = clean(raw && raw.color, 40);
     if (!id || !Number.isFinite(qty) || qty < 1 || qty > 20) fail('Hay una cantidad inválida en el carrito.');
-    merged.set(id, (merged.get(id) || 0) + qty);
+    const key = `${id}||${color}`;
+    const prev = merged.get(key);
+    merged.set(key, { id, color, qty: (prev ? prev.qty : 0) + qty });
   }
   const items = [];
-  for (const [id, qty] of merged) {
-    const product = store.findProduct(id);
+  const stockByProduct = new Map();
+  for (const entry of merged.values()) {
+    const product = store.findProduct(entry.id);
     if (!product || product.active === false) fail('Uno de los productos ya no está disponible.');
-    if (Number(product.stock) < qty) fail(`No hay suficiente inventario de "${product.name}". Disponible: ${product.stock}.`);
+    const colorNames = (Array.isArray(product.colors) ? product.colors : []).map((c) => c.name);
+    let color = entry.color;
+    if (colorNames.length) {
+      if (!color) color = colorNames[0];
+      if (!colorNames.includes(color)) fail(`El color "${color}" ya no está disponible para "${product.name}".`);
+    } else {
+      color = '';
+    }
+    stockByProduct.set(product.id, (stockByProduct.get(product.id) || 0) + entry.qty);
     const decorated = store.decorateProduct(product);
     items.push({
       productId: product.id,
       name: product.name,
       sku: product.sku || '',
       image: product.image || '',
+      color,
       price: decorated.priceNow,
       priceBefore: decorated.priceBefore || decorated.priceNow,
-      qty,
-      total: decorated.priceNow * qty
+      qty: entry.qty,
+      total: decorated.priceNow * entry.qty
     });
+  }
+  for (const [productId, qty] of stockByProduct) {
+    const product = store.findProduct(productId);
+    if (Number(product.stock) < qty) fail(`No hay suficiente inventario de "${product.name}". Disponible: ${product.stock}.`);
   }
   return items;
 }

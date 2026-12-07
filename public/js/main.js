@@ -11,10 +11,14 @@
   const money = (n) => 'Q' + Number(n || 0).toLocaleString('es-GT', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+  const keyOf = (id, color) => `${id}||${color || ''}`;
+
   function getCart() {
     try {
       const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-      return Array.isArray(raw) ? raw.filter((x) => x && x.id && Number(x.qty) > 0) : [];
+      return Array.isArray(raw)
+        ? raw.filter((x) => x && x.id && Number(x.qty) > 0).map((x) => ({ id: x.id, qty: Number(x.qty), color: x.color || '' }))
+        : [];
     } catch (_) {
       return [];
     }
@@ -28,7 +32,7 @@
   function detailed() {
     if (!catalog) return [];
     const map = new Map(catalog.map((p) => [p.id, p]));
-    return getCart().map((x) => ({ ...x, product: map.get(x.id) })).filter((x) => x.product);
+    return getCart().map((x) => ({ ...x, key: keyOf(x.id, x.color), product: map.get(x.id) })).filter((x) => x.product);
   }
 
   async function loadCatalog() {
@@ -69,18 +73,18 @@
 
   function drawerItemHTML(item) {
     const p = item.product;
-    return `<div class="cart-item" data-id="${esc(p.id)}">
+    return `<div class="cart-item" data-key="${esc(item.key)}">
       <img src="${esc(p.image)}" alt="${esc(p.name)}">
       <div class="cart-item-main">
         <strong>${esc(p.name)}</strong>
-        <small>${esc(p.category)} · ${money(p.price)}</small>
+        <small>${esc(p.category)} · ${money(p.price)}${item.color ? ' · Color: ' + esc(item.color) : ''}</small>
         <div class="cart-item-foot">
           <div class="qty-mini">
-            <button type="button" data-cart-minus="${esc(p.id)}" aria-label="Restar">−</button>
+            <button type="button" data-cart-minus="${esc(item.key)}" aria-label="Restar">−</button>
             <em>${item.qty}</em>
-            <button type="button" data-cart-plus="${esc(p.id)}" aria-label="Sumar">+</button>
+            <button type="button" data-cart-plus="${esc(item.key)}" aria-label="Sumar">+</button>
           </div>
-          <button type="button" class="remove-item" data-cart-remove="${esc(p.id)}" aria-label="Quitar">✕</button>
+          <button type="button" class="remove-item" data-cart-remove="${esc(item.key)}" aria-label="Quitar">✕</button>
         </div>
       </div>
       <span class="cart-item-price">${money(p.price * item.qty)}</span>
@@ -125,15 +129,15 @@
         <img src="${esc(p.image)}" alt="${esc(p.name)}">
         <div>
           <strong>${esc(p.name)}</strong>
-          <small>${money(p.price)} c/u</small>
+          <small>${money(p.price)} c/u${item.color ? ' · Color: ' + esc(item.color) : ''}</small>
           <div class="qty-mini">
-            <button type="button" data-cart-minus="${esc(p.id)}" aria-label="Restar">−</button>
+            <button type="button" data-cart-minus="${esc(item.key)}" aria-label="Restar">−</button>
             <em>${item.qty}</em>
-            <button type="button" data-cart-plus="${esc(p.id)}" aria-label="Sumar">+</button>
+            <button type="button" data-cart-plus="${esc(item.key)}" aria-label="Sumar">+</button>
           </div>
         </div>
         <span>${money(p.price * item.qty)}</span>
-        <button type="button" class="remove-item" data-cart-remove="${esc(p.id)}" aria-label="Quitar">✕</button>
+        <button type="button" class="remove-item" data-cart-remove="${esc(item.key)}" aria-label="Quitar">✕</button>
       </div>`;
     }).join('');
 
@@ -163,33 +167,40 @@
     renderCheckout();
   }
 
-  function addToCart(id, qty) {
+  function addToCart(id, qty, color) {
     if (!catalog) return;
     const product = catalog.find((p) => p.id === id);
     if (!product) { toast('Producto no disponible', 'error'); return; }
     if (!product.available) { toast('Este producto está agotado', 'error'); return; }
+    const colors = Array.isArray(product.colors) ? product.colors : [];
+    let selected = String(color || '').trim();
+    if (colors.length) {
+      if (!colors.some((c) => c.name === selected)) selected = colors[0].name;
+    } else {
+      selected = '';
+    }
     const cart = getCart();
-    const existing = cart.find((x) => x.id === id);
+    const existing = cart.find((x) => x.id === id && (x.color || '') === selected);
     const nextQty = Math.min(20, Number(product.stock) || 20, (existing ? existing.qty : 0) + qty);
     if (existing) existing.qty = nextQty;
-    else cart.push({ id, qty: Math.min(qty, Number(product.stock) || 20) });
+    else cart.push({ id, color: selected, qty: Math.min(qty, Number(product.stock) || 20) });
     saveCart(cart);
-    toast('Agregado al carrito');
+    toast('Agregado al carrito' + (selected ? ' · ' + selected : ''));
     openCart();
   }
 
-  function setQty(id, delta) {
+  function setQty(key, delta) {
     const cart = getCart();
-    const item = cart.find((x) => x.id === id);
+    const item = cart.find((x) => keyOf(x.id, x.color) === key);
     if (!item) return;
-    const product = catalog ? catalog.find((p) => p.id === id) : null;
+    const product = catalog ? catalog.find((p) => p.id === item.id) : null;
     const max = Math.min(20, product ? Number(product.stock) || 20 : 20);
     item.qty = Math.max(1, Math.min(max, item.qty + delta));
     saveCart(cart);
   }
 
-  function removeItem(id) {
-    saveCart(getCart().filter((x) => x.id !== id));
+  function removeItem(key) {
+    saveCart(getCart().filter((x) => keyOf(x.id, x.color) !== key));
   }
 
   function openCart() {
@@ -318,7 +329,12 @@
           const input = $(btn.dataset.qtySource);
           if (input) qty = Math.max(1, Math.min(20, parseInt(input.value, 10) || 1));
         }
-        addToCart(btn.dataset.add, qty);
+        let color = '';
+        if (btn.dataset.colorSource) {
+          const colorInput = $(btn.dataset.colorSource);
+          if (colorInput) color = colorInput.value;
+        }
+        addToCart(btn.dataset.add, qty, color);
         if (btn.dataset.buyNow) {
           setTimeout(() => { window.location.href = '/carrito'; }, 220);
         }
@@ -346,12 +362,83 @@
       if (plus) plus.addEventListener('click', () => { const max = parseInt(input.max, 10) || 20; input.value = Math.min(max, (parseInt(input.value, 10) || 1) + 1); });
       input.addEventListener('change', clamp);
     }
-    $$('.thumb').forEach((thumb) => {
-      thumb.addEventListener('click', () => {
-        const main = $('#mainProductImage');
-        if (main) main.src = thumb.dataset.gallerySrc;
-        $$('.thumb').forEach((t) => t.classList.remove('active'));
-        thumb.classList.add('active');
+    const main = $('#mainProductImage');
+    const mainWrap = $('#productMainImg');
+    const thumbs = $$('.thumb');
+    const sources = thumbs.map((t) => t.dataset.gallerySrc);
+    const counter = $('#carouselCounter');
+    const lightbox = $('#productLightbox');
+    const lightboxImg = $('#lightboxImage');
+    let index = 0;
+
+    function setImage(i) {
+      if (!sources.length) return;
+      index = (i + sources.length) % sources.length;
+      if (main) main.src = sources[index];
+      if (lightboxImg) lightboxImg.src = sources[index];
+      if (counter) counter.textContent = `${index + 1} / ${sources.length}`;
+      thumbs.forEach((t, ti) => t.classList.toggle('active', ti === index));
+    }
+
+    thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => setImage(i)));
+    const prevBtn = $('[data-carousel-prev]');
+    const nextBtn = $('[data-carousel-next]');
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); setImage(index - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); setImage(index + 1); });
+
+    if (mainWrap && sources.length) {
+      mainWrap.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        openLightbox();
+      });
+      mainWrap.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); } });
+      let touchX = null;
+      mainWrap.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+      mainWrap.addEventListener('touchend', (e) => {
+        if (touchX === null) return;
+        const delta = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(delta) > 40) setImage(index + (delta < 0 ? 1 : -1));
+        touchX = null;
+      }, { passive: true });
+    }
+
+    function openLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    const closeBtn = $('#lightboxClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    const lbPrev = $('#lightboxPrev');
+    const lbNext = $('#lightboxNext');
+    if (lbPrev) lbPrev.addEventListener('click', (e) => { e.stopPropagation(); setImage(index - 1); });
+    if (lbNext) lbNext.addEventListener('click', (e) => { e.stopPropagation(); setImage(index + 1); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || !lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') setImage(index - 1);
+      if (e.key === 'ArrowRight') setImage(index + 1);
+    });
+
+    const colorInput = $('#selectedColor');
+    const colorName = $('#selectedColorName');
+    const colorInline = $('#selectedColorInline');
+    $$('.color-swatch').forEach((swatch) => {
+      swatch.addEventListener('click', () => {
+        const value = swatch.dataset.color || '';
+        if (colorInput) colorInput.value = value;
+        if (colorName) colorName.textContent = value;
+        if (colorInline) colorInline.textContent = value;
+        $$('.color-swatch').forEach((s) => s.classList.remove('active'));
+        swatch.classList.add('active');
       });
     });
   }
@@ -389,7 +476,7 @@
         paymentMethod: String(data.get('paymentMethod') || 'transferencia'),
         website: String(data.get('website') || ''),
         terms: data.get('terms') === 'on',
-        items: items.map((x) => ({ id: x.product.id, qty: x.qty }))
+        items: items.map((x) => ({ id: x.product.id, qty: x.qty, color: x.color || '' }))
       };
       if (!payload.name || payload.name.length < 3) return showError('Escribe tu nombre completo.');
       if (payload.phone.replace(/\D/g, '').length < 8) return showError('Escribe un teléfono válido.');

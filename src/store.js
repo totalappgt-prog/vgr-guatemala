@@ -84,7 +84,8 @@ function seedDatabase() {
     products: defaultProducts.map((p) => ({
       ...p,
       updatedAt: p.createdAt,
-      gallery: p.gallery || []
+      gallery: p.gallery || [],
+      colors: p.colors || []
     })),
     orders: [],
     messages: [],
@@ -136,8 +137,13 @@ function load() {
     db.products = defaultProducts.map((p) => ({
       ...p,
       updatedAt: p.createdAt,
-      gallery: p.gallery || []
+      gallery: p.gallery || [],
+      colors: p.colors || []
     }));
+  }
+  for (const product of db.products) {
+    if (!Array.isArray(product.gallery)) product.gallery = [];
+    if (!Array.isArray(product.colors)) product.colors = [];
   }
 
   save();
@@ -175,8 +181,17 @@ function decorateProduct(p) {
   const discounted = Math.round(base * (1 - pct / 100));
   const compare = Number(p.compareAt) || 0;
   const before = compare > base ? compare : pct > 0 ? base : 0;
+  const images = [p.image, ...(Array.isArray(p.gallery) ? p.gallery : [])]
+    .filter(Boolean)
+    .filter((v, i, arr) => arr.indexOf(v) === i)
+    .slice(0, 3);
+  const colors = (Array.isArray(p.colors) ? p.colors : [])
+    .filter((c) => c && c.name && /^#[0-9a-f]{6}$/i.test(c.hex || ''))
+    .slice(0, 8);
   return {
     ...p,
+    images: images.length ? images : [p.image].filter(Boolean),
+    colors,
     priceNow: discounted,
     priceBefore: before,
     discountPct: before > discounted ? Math.round((1 - discounted / before) * 100) : 0,

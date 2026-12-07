@@ -35,7 +35,7 @@
                   <img src="<%= it.image %>" alt="<%= it.name %>">
                   <div class="order-item-main">
                     <strong><%= it.name %></strong>
-                    <small>SKU <%= it.sku %> · <%= it.qty %> × <%= money2(it.price) %></small>
+                    <small>SKU <%= it.sku %> · <%= it.qty %> × <%= money2(it.price) %><% if (it.color) { %> · Color: <%= it.color %><% } %></small>
                   </div>
                   <strong class="order-item-total"><%= money2(it.total) %></strong>
                 </div>
