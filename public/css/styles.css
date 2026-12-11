@@ -256,7 +256,7 @@ h2 { font-size: clamp(40px, 5vw, 58px); margin-bottom: 12px; }
 .product-card:hover .product-view { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .product-badges { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
 .product-body { padding: 16px 16px 15px; display: flex; flex-direction: column; flex: 1; }
-.product-cat { margin: 0 0 4px; font-size: 9.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted-2); }
+.product-cat { margin: 0 0 4px; font-size: 9.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
 .product-body h3 { margin: 0 0 9px; font-size: 14px; line-height: 1.35; font-weight: 600; letter-spacing: -.1px; }
 .product-body h3 a:hover { color: var(--cyan-3); }
 .product-price { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
@@ -317,7 +317,7 @@ h2 { font-size: clamp(40px, 5vw, 58px); margin-bottom: 12px; }
 .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
 .benefit { padding: 28px 24px 8px 0; border-right: 1px solid rgba(255, 255, 255, .12); }
 .benefit:last-child { border-right: 0; }
-.benefit-num { display: block; font-family: var(--head); font-size: 52px; line-height: 1; color: rgba(255, 255, 255, .13); margin-bottom: 12px; }
+.benefit-num { display: block; font-family: var(--head); font-size: 52px; line-height: 1; color: rgba(255, 255, 255, .38); margin-bottom: 12px; }
 .benefit h3 { font-family: var(--head); font-size: 24px; text-transform: uppercase; margin: 0 0 8px; letter-spacing: .2px; }
 .benefit p { font-size: 12.5px; color: rgba(255, 255, 255, .55); line-height: 1.65; margin: 0; padding-right: 16px; }
 

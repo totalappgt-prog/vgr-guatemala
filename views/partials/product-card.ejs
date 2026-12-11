@@ -1,5 +1,6 @@
+<% const cardLabel = [product.name, product.badge, product.discountPct > 0 ? '-' + product.discountPct + '%' : '', !product.available ? 'Agotado' : '', 'Ver producto'].filter(Boolean).join(' · '); %>
 <article class="product-card">
-  <a class="product-media" href="<%= product.url %>" aria-label="<%= product.name %>">
+  <a class="product-media" href="<%= product.url %>" aria-label="<%= cardLabel %>">
     <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy" width="600" height="600">
     <div class="product-badges">
       <% if (product.discountPct > 0) { %><span class="badge badge-sale">-<%= product.discountPct %>%</span><% } %>
@@ -14,7 +15,7 @@
     <% if (product.colors && product.colors.length) { %>
       <div class="card-colors" aria-label="Colores disponibles">
         <% product.colors.slice(0, 4).forEach(function(color) { %>
-          <span style="--swatch:<%= color.hex %>" title="<%= color.name %>" aria-label="<%= color.name %>"></span>
+          <span style="--swatch:<%= color.hex %>" title="<%= color.name %>" role="img" aria-label="<%= color.name %>"></span>
         <% }); %>
         <% if (product.colors.length > 4) { %><small>+<%= product.colors.length - 4 %></small><% } %>
       </div>

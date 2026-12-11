@@ -69,6 +69,8 @@
     const n = cartCount();
     $$('#cartCount').forEach((el) => { el.textContent = n; });
     $$('#cartDrawerCount').forEach((el) => { el.textContent = '(' + n + ')'; });
+    const cartBtn = $('#cartOpen');
+    if (cartBtn) cartBtn.setAttribute('aria-label', `Abrir carrito, ${n} artículo${n === 1 ? '' : 's'}`);
   }
 
   function drawerItemHTML(item) {
