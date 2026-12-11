@@ -14,7 +14,7 @@
   --muted-2: #8d9798;
   --cyan: #1fe0c8;
   --cyan-2: #0fb7a3;
-  --cyan-3: #0a8f80;
+  --cyan-3: #067c6d;
   --green: #25d366;
   --red: #c94343;
   --head: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
@@ -748,7 +748,7 @@ a.contact-card:hover { border-color: var(--cyan-2); box-shadow: var(--shadow-sm)
 .pay-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
 .pay-chips span { border: 1px solid rgba(255, 255, 255, .18); border-radius: 4px; padding: 4px 7px; font-size: 8.5px; letter-spacing: .4px; color: rgba(255, 255, 255, .6); }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding: 18px 0; display: flex; justify-content: space-between; gap: 16px; }
-.footer-bottom p { margin: 0; font-size: 9.5px; color: rgba(255, 255, 255, .35); }
+.footer-bottom p { margin: 0; font-size: 9.5px; color: rgba(255, 255, 255, .58); }
 
 /* ---------- Carrito lateral ---------- */
 .cart-overlay { position: fixed; inset: 0; z-index: 600; background: rgba(8, 9, 10, .55); opacity: 0; visibility: hidden; transition: .25s; backdrop-filter: blur(2px); }
