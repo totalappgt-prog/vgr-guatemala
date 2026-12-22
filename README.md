@@ -97,6 +97,8 @@ Si el correo falla, el pedido queda guardado y el panel permite reenviarlo. El e
 4. Asignar dominio. Para pruebas se puede usar el dominio `sslip.io` que genera Coolify.
 5. Desplegar y verificar `https://<dominio>/api/health`.
 
+Producci?n actual: proyecto **VGR Guatemala** en el Coolify de **TotalAppGT** (`149.28.105.1`), con volumen persistente `/data`.
+
 El `Dockerfile` incluye healthcheck en `/api/health`. La app escucha en `0.0.0.0:3000`.
 
 ### Volumen y respaldos
