@@ -32,6 +32,7 @@ const defaultSettings = {
   shippingCapital: 35,
   shippingInterior: 65,
   freeShippingFrom: 1000,
+  freeShippingAll: false,
   deliveryCapital: '1 a 2 días hábiles',
   deliveryInterior: '3 a 5 días hábiles',
   bankName: '',

@@ -15,7 +15,7 @@
   </div>
   <div class="cart-drawer-foot" id="cartDrawerFoot">
     <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">Q0</strong></div>
-    <p class="cart-note">El costo de envío se calcula al completar tus datos.</p>
+    <p class="cart-note"><%= settings.freeShippingAll ? 'Envío gratis a todo Guatemala incluido en tu pedido.' : 'El costo de envío se calcula al completar tus datos.' %></p>
     <a href="/carrito" class="btn btn-primary btn-block">Completar pedido</a>
     <button type="button" class="cart-continue" id="cartContinue">Seguir comprando</button>
   </div>

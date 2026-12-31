@@ -8,6 +8,7 @@
       <p class="eyebrow eyebrow-light"><span></span>Pedido seguro</p>
       <h1>COMPLETA TU <em>PEDIDO</em></h1>
       <p>Revisa tus productos y déjanos tus datos. Nos comunicaremos contigo para confirmar el pago y la entrega.</p>
+      <% if (settings.freeShippingAll) { %><div class="checkout-free-badge"><span aria-hidden="true">🚚</span> Envío gratis a todo Guatemala incluido en el precio</div><% } %>
     </div>
   </section>
 
@@ -104,7 +105,11 @@
             </div>
             <div class="summary-note">
               <span aria-hidden="true">✓</span>
-              <p>Precios en quetzales. El envío es gratis en compras desde <strong><%= money(settings.freeShippingFrom) %></strong>.</p>
+              <% if (settings.freeShippingAll) { %>
+                <p>Precios en quetzales. <strong>Envío gratis a todo Guatemala</strong> incluido en tu pedido.</p>
+              <% } else { %>
+                <p>Precios en quetzales. El envío es gratis en compras desde <strong><%= money(settings.freeShippingFrom) %></strong>.</p>
+              <% } %>
             </div>
             <div class="summary-help">
               <p>¿Tienes dudas con tu pedido?</p>

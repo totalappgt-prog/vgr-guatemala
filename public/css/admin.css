@@ -186,6 +186,8 @@ button { cursor: pointer; }
 .toggle-row input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .2s; }
 .toggle-row input:checked { background: var(--cyan-2); }
 .toggle-row input:checked::after { left: 18px; }
+.free-toggle-row { background: #f2fcfa; border: 1px solid #bdeee7; border-radius: 8px; padding: 12px 14px; }
+.free-toggle-row strong { color: #067c6d; letter-spacing: .3px; }
 .image-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .image-slot { border: 1px solid var(--line); border-radius: 8px; padding: 9px; background: #fbfcfc; }
 .slot-preview { aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--off); margin-bottom: 6px; }

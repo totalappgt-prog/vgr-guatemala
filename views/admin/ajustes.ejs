@@ -67,9 +67,16 @@
         <div class="admin-card-head"><div><h2>Envíos, pagos y facturación</h2><p>Tarifas y tiempos que se muestran al cliente</p></div></div>
         <form method="post" action="/admin/ajustes" class="admin-fields admin-fields-2">
           <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="shippingForm" value="1">
+          <div class="afield afield-full">
+            <label class="toggle-row free-toggle-row">
+              <span><strong>ENVÍO GRATIS EN TODOS LOS PEDIDOS</strong><small>Incluido en el precio. Activa el aviso animado en toda la tienda y deja el envío en Q0.</small></span>
+              <input type="checkbox" name="freeShippingAll" <%= settings.freeShippingAll ? 'checked' : '' %>>
+            </label>
+          </div>
           <label class="afield"><span>Costo de envío · Ciudad capital (Q)</span><input type="number" name="shippingCapital" value="<%= settings.shippingCapital %>" min="0" step="1"></label>
           <label class="afield"><span>Costo de envío · Interior (Q)</span><input type="number" name="shippingInterior" value="<%= settings.shippingInterior %>" min="0" step="1"></label>
-          <label class="afield"><span>Envío gratis desde (Q, 0 = desactivado)</span><input type="number" name="freeShippingFrom" value="<%= settings.freeShippingFrom %>" min="0" step="1"></label>
+          <label class="afield"><span>Envío gratis desde (Q) · solo si el envío gratis general está apagado</span><input type="number" name="freeShippingFrom" value="<%= settings.freeShippingFrom %>" min="0" step="1"></label>
           <label class="afield"><span>Tiempo de entrega · Capital</span><input type="text" name="deliveryCapital" value="<%= settings.deliveryCapital %>"></label>
           <label class="afield"><span>Tiempo de entrega · Interior</span><input type="text" name="deliveryInterior" value="<%= settings.deliveryInterior %>"></label>
           <label class="afield"><span>Banco</span><input type="text" name="bankName" value="<%= settings.bankName %>" placeholder="Ej. Banco Industrial"></label>

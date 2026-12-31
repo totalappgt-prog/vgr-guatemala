@@ -59,6 +59,15 @@
           </div>
           <p class="price-note">Precio en quetzales (Q) · IVA incluido cuando aplica · Factura con NIT disponible.</p>
 
+          <% if (settings.freeShippingAll) { %>
+            <div class="buybox-ship">
+              <span class="buybox-ship-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
+              </span>
+              <div><strong>Envío gratis a todo Guatemala</strong><small>Incluido en el precio. Sin cargos extra al recibir.</small></div>
+            </div>
+          <% } %>
+
           <% if (product.colors.length) { %>
             <div class="color-picker">
               <div class="color-picker-head"><span>Color disponible:</span><strong id="selectedColorName"><%= product.colors[0].name %></strong></div>
@@ -111,7 +120,7 @@
           <% } %>
 
           <ul class="buy-benefits">
-            <li><span>✓</span> Envío a todo Guatemala</li>
+            <li><span>✓</span> <%= settings.freeShippingAll ? 'Envío gratis a todo Guatemala' : 'Envío a todo Guatemala' %></li>
             <li><span>✓</span> Pago contra entrega coordinado</li>
             <li><span>✓</span> Garantía por defectos de fábrica</li>
           </ul>
@@ -148,7 +157,7 @@
 
   <section class="section product-accordions">
     <div class="container">
-      <details open><summary>Envíos y entrega<span>+</span></summary><p>Enviamos a todo Guatemala. Ciudad capital: <%= settings.deliveryCapital %>. Interior: <%= settings.deliveryInterior %>. El costo se calcula en el checkout según tu departamento.</p></details>
+      <details open><summary>Envíos y entrega<span>+</span></summary><p><% if (settings.freeShippingAll) { %><strong>Envío gratis a todo Guatemala incluido en el precio.</strong> <% } else { %>Enviamos a todo Guatemala. <% } %>Ciudad capital: <%= settings.deliveryCapital %>. Interior: <%= settings.deliveryInterior %>.<% if (!settings.freeShippingAll) { %> El costo se calcula en el checkout según tu departamento.<% } %></p></details>
       <details><summary>Pagos<span>+</span></summary><p>Aceptamos transferencia o depósito bancario, pago contra entrega en zonas habilitadas y tarjeta mediante enlace coordinado. Al registrar el pedido te contactaremos para confirmar la forma de pago.</p></details>
       <details><summary>Garantía y devoluciones<span>+</span></summary><p>Los productos tienen garantía por defectos de fabricación. No cubre daños por mal uso, golpes, humedad o modificaciones. Consulta la <a href="/politicas/devoluciones">política completa</a>.</p></details>
       <details><summary>Facturación<span>+</span></summary><p>Emitimos factura con NIT. Indica tus datos fiscales en las notas del pedido o envíanoslos por WhatsApp después de comprar.</p></details>

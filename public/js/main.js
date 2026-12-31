@@ -148,7 +148,7 @@
     const discount = Math.max(0, listSubtotal - subtotal);
     const method = ($('input[name="shippingMethod"]:checked') || {}).value || 'capital';
     const base = method === 'capital' ? Number(shopSettings.shippingCapital) : Number(shopSettings.shippingInterior);
-    const free = Number(shopSettings.freeShippingFrom) > 0 && subtotal >= Number(shopSettings.freeShippingFrom);
+    const free = shopSettings.freeShippingAll === true || (Number(shopSettings.freeShippingFrom) > 0 && subtotal >= Number(shopSettings.freeShippingFrom));
     const shipping = free ? 0 : (Number.isFinite(base) ? base : 0);
 
     $('#sumSubtotal').textContent = money(listSubtotal);

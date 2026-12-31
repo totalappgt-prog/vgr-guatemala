@@ -78,3 +78,20 @@
     </div>
   </div>
 </header>
+
+<% if (settings.freeShippingAll) { %>
+  <div class="ship-ticker" aria-hidden="true">
+    <div class="ship-ticker-track">
+      <% for (let g = 0; g < 2; g++) { %>
+        <div class="ship-ticker-group">
+          <span>Envío gratis a todo Guatemala</span><i>✦</i>
+          <span class="alt">Pago contra entrega</span><i>✦</i>
+          <span>Compra 100% segura</span><i>✦</i>
+          <span class="alt">Atención personalizada</span><i>✦</i>
+          <span>Herramientas profesionales VGR</span><i>✦</i>
+          <span class="alt">Envío gratis incluido en el precio</span><i>✦</i>
+        </div>
+      <% } %>
+    </div>
+  </div>
+<% } %>

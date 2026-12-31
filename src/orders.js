@@ -111,7 +111,7 @@ function validateCustomer(input) {
 function shippingFor(method, subtotalAfterDiscount, settings) {
   const base = method === 'capital' ? Number(settings.shippingCapital) || 0 : Number(settings.shippingInterior) || 0;
   const freeFrom = Number(settings.freeShippingFrom) || 0;
-  const free = freeFrom > 0 && subtotalAfterDiscount >= freeFrom;
+  const free = settings.freeShippingAll === true || (freeFrom > 0 && subtotalAfterDiscount >= freeFrom);
   return {
     cost: free ? 0 : base,
     free,

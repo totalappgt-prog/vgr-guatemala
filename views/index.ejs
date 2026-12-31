@@ -16,9 +16,16 @@
           <a href="/tienda" class="btn btn-primary btn-lg">Ver catálogo <span aria-hidden="true">→</span></a>
           <a href="https://wa.me/<%= settings.whatsapp %>?text=Hola%20VGR%20Guatemala%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20mi%20m%C3%A1quina" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">Pedir asesoría</a>
         </div>
+        <% if (settings.freeShippingAll) { %>
+          <a href="/tienda" class="hero-ship-badge">
+            <span class="hero-ship-icon" aria-hidden="true">🚚</span>
+            <span><strong>Envío gratis</strong> a todo Guatemala</span>
+            <span class="hero-ship-arrow" aria-hidden="true">→</span>
+          </a>
+        <% } %>
         <ul class="hero-points">
           <li><span aria-hidden="true">✓</span> Sin intermediarios</li>
-          <li><span aria-hidden="true">✓</span> Entrega nacional</li>
+          <li><span aria-hidden="true">✓</span> <%= settings.freeShippingAll ? 'Envío gratis' : 'Entrega nacional' %></li>
           <li><span aria-hidden="true">✓</span> Respaldo real</li>
         </ul>
       </div>
@@ -44,7 +51,7 @@
     <div class="container trust-grid">
       <div class="trust-item">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-        <div><strong>Envíos a todo el país</strong><span>Capital e interior, con seguimiento</span></div>
+        <div><strong><%= settings.freeShippingAll ? 'Envío gratis a todo el país' : 'Envíos a todo el país' %></strong><span><%= settings.freeShippingAll ? 'Incluido en el precio, sin cargos extra' : 'Capital e interior, con seguimiento' %></span></div>
       </div>
       <div class="trust-item">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></svg>

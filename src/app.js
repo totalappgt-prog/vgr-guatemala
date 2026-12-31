@@ -77,7 +77,7 @@ app.use((req, res, next) => {
   res.locals.paymentLabels = PAYMENT_LABELS;
   res.locals.meta = {
     title: 'VGR Guatemala · Herramientas profesionales de barbería y belleza',
-    description: 'Tienda en línea guatemalteca de herramientas VGR para barbería, belleza y cuidado personal. Importación directa, envío a todo Guatemala.',
+    description: 'Tienda en línea guatemalteca de herramientas VGR para barbería, belleza y cuidado personal. Importación directa, ' + (store.settings().freeShippingAll ? 'envío gratis a todo Guatemala.' : 'envío a todo Guatemala.'),
     image: '/img/marca/hero-blue.jpg',
     url: orders.baseUrl() + req.path
   };
@@ -412,6 +412,7 @@ app.get('/api/products', (req, res) => {
     shippingCapital: store.settings().shippingCapital,
     shippingInterior: store.settings().shippingInterior,
     freeShippingFrom: store.settings().freeShippingFrom,
+    freeShippingAll: store.settings().freeShippingAll === true,
     globalDiscountPct: store.globalDiscountPct(),
     globalDiscountLabel: store.settings().globalDiscountLabel
   } });
@@ -775,6 +776,7 @@ app.post('/admin/ajustes', auth.csrfProtect, (req, res) => {
     if (has('shippingCapital')) s.shippingCapital = num('shippingCapital', 0, 1000);
     if (has('shippingInterior')) s.shippingInterior = num('shippingInterior', 0, 1000);
     if (has('freeShippingFrom')) s.freeShippingFrom = num('freeShippingFrom', 0, 100000);
+    if (has('shippingForm')) s.freeShippingAll = b.freeShippingAll === 'on';
     if (has('deliveryCapital')) s.deliveryCapital = str('deliveryCapital', 120);
     if (has('deliveryInterior')) s.deliveryInterior = str('deliveryInterior', 120);
     if (has('bankName')) s.bankName = str('bankName', 120);

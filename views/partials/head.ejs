@@ -37,10 +37,15 @@
 </head>
 <body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <div class="announcement">
+  <div class="announcement <%= settings.freeShippingAll ? 'announcement-has-free' : '' %>">
     <div class="container announcement-inner">
-      <span class="announcement-dot" aria-hidden="true"></span>
-      <p><%= settings.announcement %></p>
+      <% if (settings.freeShippingAll) { %>
+        <span class="announcement-free"><span class="free-truck" aria-hidden="true">🚚</span> ENVÍO GRATIS <span class="free-sep">·</span> A TODO GUATEMALA</span>
+        <p class="announcement-rest"><%= settings.announcement %></p>
+      <% } else { %>
+        <span class="announcement-dot" aria-hidden="true"></span>
+        <p><%= settings.announcement %></p>
+      <% } %>
       <a href="https://wa.me/<%= settings.whatsapp %>?text=Hola%20VGR%20Guatemala%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Atención por WhatsApp <span aria-hidden="true">↗</span></a>
     </div>
   </div>

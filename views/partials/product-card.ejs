@@ -24,6 +24,12 @@
       <strong><%= money(product.priceNow) %></strong>
       <% if (product.priceBefore > product.priceNow) { %><s><%= money(product.priceBefore) %></s><% } %>
     </div>
+    <% if (settings.freeShippingAll) { %>
+      <p class="product-ship">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
+        Envío gratis a todo Guatemala
+      </p>
+    <% } %>
     <div class="product-card-foot">
       <span class="stock-dot <%= product.available ? 'in' : 'out' %>"><%= product.stockLabel %></span>
       <button class="btn-add" type="button"
